@@ -15,33 +15,20 @@ import { useAudioFeatures } from '../context/AudioFeatureContext';
 import {
   rankReferenceComparisons,
 } from '../lib/reference-library/compare-fingerprint-to-library';
-import type {
-  ReferenceComparisonSession,
-  ReferenceTrackComparison,
-} from '../lib/reference-library/reference-comparison-types';
+import {
+  COMPARISON_DISCLAIMER,
+  formatCoveragePercentage,
+  groupRankedComparisons,
+  MATCH_CLASSIFICATION_TEXT,
+  summarizeComparisonSession,
+  type RankedClassifiedComparison,
+} from '../lib/reference-library/match-classification';
+import { ComparisonSummaryMessage } from '../components/comparison/ComparisonSummaryMessage';
+import { MatchClassificationBadge } from '../components/comparison/MatchClassificationBadge';
+import type { ReferenceComparisonSession } from '../lib/reference-library/reference-comparison-types';
 
 function formatTime(seconds: number): string {
   return `${seconds.toFixed(3)}s`;
-}
-
-function getOutcomeLabel(comparison: ReferenceTrackComparison): string {
-  if (comparison.outcome === 'error') return 'Comparison error';
-  if (comparison.outcome === 'supported-match') return 'Supported match';
-  if (comparison.outcome === 'inconclusive') return 'Inconclusive';
-  return 'No supported local match';
-}
-
-function getOutcomeStyles(outcome: ReferenceTrackComparison['outcome']): string {
-  if (outcome === 'supported-match') {
-    return 'border-amber-300/35 bg-amber-400/10 text-amber-100';
-  }
-  if (outcome === 'inconclusive') {
-    return 'border-violet-300/35 bg-violet-400/10 text-violet-100';
-  }
-  if (outcome === 'error') {
-    return 'border-rose-300/35 bg-rose-400/10 text-rose-100';
-  }
-  return 'border-[#DDD6FE]/25 bg-[#1A1030]/65 text-[#DDD6FE]';
 }
 
 function MatchTimeline({
@@ -87,16 +74,20 @@ function MatchTimeline({
 }
 
 function ComparisonCard({
-  comparison,
-  rank,
+  item,
   queryFileName,
   queryDurationSeconds,
 }: {
-  comparison: ReferenceTrackComparison;
-  rank: number;
+  item: RankedClassifiedComparison;
   queryFileName: string;
   queryDurationSeconds: number;
 }) {
+  const {
+    comparison,
+    rank,
+    classification,
+    coverage: fingerprintCoverage,
+  } = item;
   const match = comparison.match;
   const isSupported = comparison.outcome === 'supported-match';
   const strongestSegment = match?.strongestLocalSegment ?? null;
@@ -120,15 +111,11 @@ function ComparisonCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[11px] text-[#A89BBF]">Rank {rank}</span>
-            <span
-              className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${getOutcomeStyles(comparison.outcome)}`}
-            >
-              {getOutcomeLabel(comparison)}
-            </span>
+            <MatchClassificationBadge classification={classification} />
           </div>
-          <h3 className="mt-2 truncate font-display text-base font-semibold text-white">
+          <h4 className="mt-2 truncate font-display text-base font-semibold text-white">
             {comparison.reference.title}
-          </h3>
+          </h4>
           <p className="mt-0.5 text-sm text-[#DDD6FE]/80">
             {comparison.reference.artistName || 'Artist not provided'} ·{' '}
             {comparison.reference.originalFilename}
@@ -143,6 +130,10 @@ function ComparisonCard({
         </p>
       </div>
 
+      <p className="mt-3 text-sm text-[#EDE9FE]">
+        {MATCH_CLASSIFICATION_TEXT[classification].explanation}
+      </p>
+
       {comparison.error && (
         <p role="alert" className="mt-4 flex items-start gap-2 text-sm text-rose-100">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -152,30 +143,79 @@ function ComparisonCard({
 
       {match && (
         <>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="rounded-xl border border-cyan-200/20 bg-[#0B0615]/75 px-3 py-2.5">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#A89BBF]">
+                Fingerprint match
+              </p>
+              <p className="mt-1 font-display text-lg font-semibold text-white">
+                {fingerprintCoverage
+                  ? formatCoveragePercentage(fingerprintCoverage.percentage)
+                  : strongestSegment
+                    ? 'Unavailable'
+                    : 'No segment'}
+              </p>
+            </div>
             <EvidenceValue
-              label="Max local distinct hashes"
-              value={strongestSegment?.distinctHashes ?? 0}
+              label="Distinct matched fingerprints"
+              value={strongestSegment?.distinctQueryFingerprints ?? 0}
             />
             <EvidenceValue
-              label="Pairs in strongest region"
+              label="Query fingerprints in segment"
+              value={strongestSegment?.totalQueryFingerprints ?? 'No segment'}
+            />
+            <EvidenceValue
+              label="Matched fingerprint pairs"
               value={strongestSegment?.matchedFingerprintPairs ?? 0}
             />
-            <EvidenceValue label="Local regions" value={match.matchedSegments.length} />
-            <EvidenceValue label="Shared hash values" value={match.matchingHashCount} />
+            <EvidenceValue
+              label="Segment duration"
+              value={strongestSegment ? formatTime(strongestDuration) : 'No segment'}
+            />
+            <EvidenceValue
+              label="Estimated offset"
+              value={
+                match.estimatedTimeOffsetSeconds === null
+                  ? 'Unavailable'
+                  : `${match.estimatedTimeOffsetSeconds >= 0 ? '+' : ''}${formatTime(match.estimatedTimeOffsetSeconds)}`
+              }
+            />
           </div>
+          {fingerprintCoverage && (
+            <div className="mt-3">
+              <div
+                role="progressbar"
+                aria-label={`Local fingerprint match coverage: ${formatCoveragePercentage(fingerprintCoverage.percentage)}`}
+                aria-valuenow={fingerprintCoverage.percentage}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="h-2 overflow-hidden rounded-full bg-[#0B0615]"
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#C4B5FD] to-[#67E8F9]"
+                  style={{ width: `${fingerprintCoverage.percentage}%` }}
+                />
+              </div>
+              <p className="mt-1 text-[11px] text-[#A89BBF]">
+                {fingerprintCoverage.matchedFingerprints.toLocaleString()} of{' '}
+                {fingerprintCoverage.totalQueryFingerprints.toLocaleString()} distinct query
+                fingerprints in the strongest segment
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#DDD6FE]/75">
+                Percentage of distinct query fingerprints in this segment that were matched in
+                the reference track. This is an audio fingerprint coverage measurement, not a
+                probability of copying or copyright infringement.
+              </p>
+            </div>
+          )}
 
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#DDD6FE]/85">
             <span>
               Query / reference fingerprints: {match.queryFingerprintCount} /{' '}
               {match.referenceFingerprintCount}
             </span>
-            <span>
-              Offset (query − reference):{' '}
-              {match.estimatedTimeOffsetSeconds === null
-                ? 'Unavailable'
-                : `${match.estimatedTimeOffsetSeconds >= 0 ? '+' : ''}${formatTime(match.estimatedTimeOffsetSeconds)}`}
-            </span>
+            <span>Local regions: {match.matchedSegments.length}</span>
+            <span>Shared hash values: {match.matchingHashCount.toLocaleString()}</span>
             <span>Matcher time: {match.processingDurationMs.toFixed(2)} ms</span>
           </div>
 
@@ -185,9 +225,9 @@ function ComparisonCard({
               aria-label="Strongest local fingerprint match"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-sm font-semibold text-white">
+                <h5 className="text-sm font-semibold text-white">
                   Strongest local match
-                </h4>
+                </h5>
                 <span
                   className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase ${
                     strongestSegment.meetsSupportRequirements
@@ -289,12 +329,12 @@ function ComparisonCard({
   );
 }
 
-function EvidenceValue({ label, value }: { label: string; value: number }) {
+function EvidenceValue({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/75 px-3 py-2.5">
       <p className="font-mono text-[10px] uppercase tracking-wider text-[#A89BBF]">{label}</p>
       <p className="mt-1 font-display text-lg font-semibold text-white">
-        {value.toLocaleString()}
+        {typeof value === 'number' ? value.toLocaleString() : value}
       </p>
     </div>
   );
@@ -339,10 +379,15 @@ function ComparisonStatus({ session }: { session: ReferenceComparisonSession }) 
 export function ResultPage() {
   const { referenceComparison } = useAudioFeatures();
   const rankedComparisons = rankReferenceComparisons(referenceComparison?.results ?? []);
+  const groups = groupRankedComparisons(rankedComparisons);
   const session = referenceComparison;
-  const supportedCount = rankedComparisons.filter(
-    (comparison) => comparison.outcome === 'supported-match',
-  ).length;
+  const summary = session ? summarizeComparisonSession(session) : null;
+  const hasMatch = groups.some(
+    ({ classification }) =>
+      classification === 'strong-overlap' ||
+      classification === 'partial-match' ||
+      classification === 'low-coverage-match',
+  );
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -423,13 +468,22 @@ export function ResultPage() {
             )}
           </GlassCard>
 
-          {session.status === 'completed' &&
-            session.eligibleReferenceCount === 0 && (
+          {(summary === 'empty-library' || summary === 'no-eligible-references') && (
               <EmptyStatePanel
                 icon={<FileSearch className="h-6 w-6" />}
-                eyebrow="No Eligible References"
-                title="No completed reference tracks were available"
-                description="Add and successfully fingerprint licensed reference audio in this browser before running a comparison."
+                eyebrow={
+                  summary === 'empty-library' ? 'Reference Library Empty' : 'No Eligible References'
+                }
+                title={
+                  summary === 'empty-library'
+                    ? 'Add reference tracks to run a comparison'
+                    : 'No completed reference tracks were available'
+                }
+                description={
+                  summary === 'empty-library'
+                    ? 'Your reference library is empty, so nothing was compared. Add music you own or are licensed to use, then compare again.'
+                    : 'Your library has tracks, but none finished processing, so nothing was compared. Finish or retry processing, then compare again.'
+                }
                 action={
                   <GlowButton to="/build-library" size="md">
                     Open Reference Library
@@ -438,23 +492,13 @@ export function ResultPage() {
               />
             )}
 
-          {session.status === 'completed' &&
-            session.eligibleReferenceCount > 0 &&
-            supportedCount === 0 && (
-              <div
-                className="rounded-xl border border-[#DDD6FE]/20 bg-[#1A1030]/65 px-4 py-3 text-sm text-[#EDE9FE]"
-                role="status"
-              >
-                No supported local match was reported. Inconclusive results are not evidence of a
-                match.
-              </div>
-            )}
-          {session.status === 'cancelled' && supportedCount === 0 && (
+          <ComparisonSummaryMessage session={session} />
+          {session.status === 'cancelled' && !hasMatch && (
             <div
               className="rounded-xl border border-amber-300/25 bg-amber-400/5 px-4 py-3 text-sm text-amber-100"
               role="status"
             >
-              No supported local match was reported before cancellation. Unchecked references may
+              No supported match was reported before cancellation. Unchecked references may
               still contain relevant evidence.
             </div>
           )}
@@ -466,32 +510,45 @@ export function ResultPage() {
                   id="ranked-comparisons-heading"
                   className="font-display text-xl font-semibold text-white"
                 >
-                  Ranked reference comparisons
+                  Reference comparisons
                 </h2>
                 <p className="mt-1 text-xs text-[#DDD6FE]/75">
-                  Ordered by maximum local distinct hashes, matched pairs, and weighted
-                  evidence. Support status is shown separately; no probability score is calculated.
+                  Grouped by classification. Rank is separate: it orders every reference by its
+                  strongest local matching evidence. The percentage thresholds are provisional
+                  display rules, not validated accuracy boundaries.
                 </p>
               </div>
-              <ol className="space-y-3">
-                {rankedComparisons.map((comparison, index) => (
-                  <li key={comparison.reference.id}>
-                    <ComparisonCard
-                      comparison={comparison}
-                      rank={index + 1}
-                      queryFileName={session.query?.fileName ?? 'Query track'}
-                      queryDurationSeconds={session.query?.durationSeconds ?? 0}
-                    />
-                  </li>
+              <div className="space-y-6">
+                {groups.map(({ classification, items }) => (
+                  <section key={classification} aria-labelledby={`group-${classification}`}>
+                    <h3
+                      id={`group-${classification}`}
+                      className="mb-3 font-display text-base font-semibold text-white"
+                    >
+                      {classification === 'processing-error'
+                        ? 'Processing errors'
+                        : MATCH_CLASSIFICATION_TEXT[classification].status}{' '}
+                      <span className="font-mono text-xs text-[#A89BBF]">({items.length})</span>
+                    </h3>
+                    <ol className="space-y-3">
+                      {items.map((item) => (
+                        <li key={item.comparison.reference.id}>
+                          <ComparisonCard
+                            item={item}
+                            queryFileName={session.query?.fileName ?? 'Query track'}
+                            queryDurationSeconds={session.query?.durationSeconds ?? 0}
+                          />
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
                 ))}
-              </ol>
+              </div>
             </section>
           )}
 
           <p className="rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/70 px-4 py-3 text-xs leading-relaxed text-[#DDD6FE]/85">
-            TuneTrace is a screening aid. A high score does not prove infringement, a low score does
-            not guarantee originality, and results are limited to the selected reference library.
-            Not legal advice.
+            {COMPARISON_DISCLAIMER}
           </p>
         </div>
       )}

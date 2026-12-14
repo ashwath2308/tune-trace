@@ -57,6 +57,41 @@ function indexRecordsByHash(records: FingerprintRecord[]): Map<number, number[]>
   return index;
 }
 
+function getValidFingerprintTimes(records: FingerprintRecord[]): number[] {
+  return records
+    .filter(
+      (record) =>
+        Number.isInteger(record.hash) &&
+        record.hash >= 0 &&
+        record.hash <= 0xffff_ffff &&
+        Number.isFinite(record.anchor.timeSeconds),
+    )
+    .map((record) => record.anchor.timeSeconds)
+    .sort((left, right) => left - right);
+}
+
+function findTimeBoundary(
+  sortedTimes: number[],
+  target: number,
+  inclusive: boolean,
+): number {
+  let low = 0;
+  let high = sortedTimes.length;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (
+      inclusive
+        ? sortedTimes[middle]! <= target
+        : sortedTimes[middle]! < target
+    ) {
+      low = middle + 1;
+    } else {
+      high = middle;
+    }
+  }
+  return low;
+}
+
 function selectPairings(
   queryIndices: number[],
   referenceIndices: number[],
@@ -139,6 +174,7 @@ function segmentMeetsSupportRequirements(
 function createMatchedSegment(
   votes: OffsetVote[],
   fingerprintConfiguration: FingerprintSet['configuration'],
+  sortedQueryFingerprintTimes: number[],
 ): MatchedTimeSegment {
   let queryStartSeconds = Number.POSITIVE_INFINITY;
   let queryEndSeconds = Number.NEGATIVE_INFINITY;
@@ -160,6 +196,10 @@ function createMatchedSegment(
     weightedEvidence += vote.weight;
   }
 
+  const totalQueryFingerprints =
+    findTimeBoundary(sortedQueryFingerprintTimes, queryEndSeconds, true) -
+    findTimeBoundary(sortedQueryFingerprintTimes, queryStartSeconds, false);
+
   const segment: MatchedTimeSegment = {
     queryStartSeconds,
     queryEndSeconds,
@@ -169,6 +209,7 @@ function createMatchedSegment(
     matchedFingerprintPairs: votes.length,
     distinctHashes: distinctHashes.size,
     distinctQueryFingerprints: queryIndices.size,
+    totalQueryFingerprints,
     distinctReferenceFingerprints: referenceIndices.size,
     weightedEvidence,
     meetsSupportRequirements: false,
@@ -200,6 +241,7 @@ function findBestLocalWindow(
   group: OffsetVote[],
   configuration: FingerprintLocalMatchConfiguration,
   fingerprintConfiguration: FingerprintSet['configuration'],
+  sortedQueryFingerprintTimes: number[],
 ): MatchedTimeSegment {
   const sortedVotes = [...group].sort(
     (left, right) =>
@@ -310,6 +352,7 @@ function findBestLocalWindow(
   return createMatchedSegment(
     sortedVotes.slice(best!.startIndex, best!.endIndex),
     fingerprintConfiguration,
+    sortedQueryFingerprintTimes,
   );
 }
 
@@ -318,6 +361,7 @@ function createLocalSegments(
   maximumSegmentGapSeconds: number,
   localConfiguration: FingerprintLocalMatchConfiguration,
   fingerprintConfiguration: FingerprintSet['configuration'],
+  sortedQueryFingerprintTimes: number[],
 ): MatchedTimeSegment[] {
   const sortedVotes = [...votes].sort(
     (left, right) =>
@@ -333,6 +377,7 @@ function createLocalSegments(
       currentGroup,
       localConfiguration,
       fingerprintConfiguration,
+      sortedQueryFingerprintTimes,
     );
     bestSegments.push(segment);
     bestSegments.sort(compareLocalSegments);
@@ -365,6 +410,7 @@ function makeCluster(
   maximumSegmentGapSeconds: number,
   localConfiguration: FingerprintLocalMatchConfiguration,
   fingerprintConfiguration: FingerprintSet['configuration'],
+  sortedQueryFingerprintTimes: number[],
 ): ClusterCandidate {
   const uniqueVotes = new Map<number, OffsetVote>();
   for (const vote of votes) {
@@ -389,6 +435,7 @@ function makeCluster(
       maximumSegmentGapSeconds,
       localConfiguration,
       fingerprintConfiguration,
+      sortedQueryFingerprintTimes,
     ),
     queryIndices,
     referenceIndices,
@@ -626,6 +673,7 @@ export function matchFingerprintSets(
 
   const queryIndex = indexRecordsByHash(query.records);
   const referenceIndex = indexRecordsByHash(reference.records);
+  const sortedQueryFingerprintTimes = getValidFingerprintTimes(query.records);
   const sharedHashes = [...queryIndex.keys()].filter((hash) => referenceIndex.has(hash));
   const warnings: string[] = [];
   const histogram = new Map<number, OffsetVote[]>();
@@ -733,6 +781,7 @@ export function matchFingerprintSets(
           configuration.maximumSegmentGapSeconds,
           localConfiguration,
           configuration,
+          sortedQueryFingerprintTimes,
         ),
       );
     }

@@ -6,7 +6,14 @@ import { fingerprintConfigurationsEqual } from '../audio-fingerprinting/fingerpr
 import type {
   MathematicalAudioSignature,
   MathematicalSignatureDetails,
+  StoredMathematicalComparisonFeatures,
 } from './mathematical-signature-types';
+import {
+  createMathematicalComparisonFeatures,
+  MATHEMATICAL_COMPARISON_VERSION,
+  type MathematicalComparisonFeatures,
+} from '../audio-features/mathematical-comparison';
+import { FEATURE_EXTRACTION_VERSION } from '../audio-features/feature-types';
 import type {
   NewReferenceLibraryTrack,
   ReferenceLibraryTrack,
@@ -17,8 +24,9 @@ import type {
 } from './reference-library-types';
 
 const DATABASE_NAME = 'tunetrace-reference-library';
-const DATABASE_VERSION = 1;
+const DATABASE_VERSION = 2;
 const TRACKS_STORE = 'tracks';
+const COMPARISON_FEATURES_STORE = 'comparison-features';
 const ACTIVE_DIGEST_INDEX = 'activeSourceDigest';
 const PROCESSING_LEASE_DURATION_MS = 60_000;
 
@@ -47,6 +55,9 @@ function openDatabase(): Promise<IDBDatabase> {
         if (!database.objectStoreNames.contains(TRACKS_STORE)) {
           const store = database.createObjectStore(TRACKS_STORE, { keyPath: 'id' });
           store.createIndex(ACTIVE_DIGEST_INDEX, 'activeSourceDigest', { unique: true });
+        }
+        if (!database.objectStoreNames.contains(COMPARISON_FEATURES_STORE)) {
+          database.createObjectStore(COMPARISON_FEATURES_STORE, { keyPath: 'trackId' });
         }
       };
       request.onsuccess = () => {
@@ -364,6 +375,55 @@ function validateSignatureAgainstFingerprints(
   }
 }
 
+function encodeComparisonFeatures(
+  trackId: string,
+  signature: MathematicalAudioSignature,
+): StoredMathematicalComparisonFeatures {
+  return {
+    trackId,
+    comparisonVersion: MATHEMATICAL_COMPARISON_VERSION,
+    ...createMathematicalComparisonFeatures(signature.features),
+  };
+}
+
+function isValidStoredComparisonFeatures(
+  trackId: string,
+  stored: StoredMathematicalComparisonFeatures,
+): boolean {
+  return (
+    stored.trackId === trackId &&
+    stored.comparisonVersion === MATHEMATICAL_COMPARISON_VERSION &&
+    typeof stored.analysisVersion === 'string' &&
+    stored.analysisVersion.length > 0 &&
+    Number.isFinite(stored.sampleRateHz) &&
+    Number.isInteger(stored.fftSize) &&
+    stored.fftSize > 1 &&
+    Number.isInteger(stored.hopSize) &&
+    stored.hopSize > 0 &&
+    Number.isInteger(stored.frameStride) &&
+    stored.frameStride > 0 &&
+    Number.isFinite(stored.framePeriodSeconds) &&
+    stored.framePeriodSeconds > 0 &&
+    Number.isFinite(stored.durationSeconds) &&
+    stored.durationSeconds > 0 &&
+    Number.isInteger(stored.frameCount) &&
+    stored.frameCount > 0 &&
+    stored.chroma instanceof Float32Array &&
+    stored.chroma.length === stored.frameCount * 12 &&
+    stored.onsetStrength instanceof Float32Array &&
+    stored.onsetStrength.length === stored.frameCount &&
+    stored.chroma.every((value) => Number.isFinite(value) && value >= 0) &&
+    stored.onsetStrength.every((value) => Number.isFinite(value) && value >= 0)
+  );
+}
+
+function decodeComparisonFeatures(
+  stored: StoredMathematicalComparisonFeatures,
+): MathematicalComparisonFeatures {
+  const { trackId: _trackId, comparisonVersion: _comparisonVersion, ...features } = stored;
+  return features;
+}
+
 function createMathematicalSignatureDetails(
   record: StoredReferenceLibraryTrack,
 ): MathematicalSignatureDetails {
@@ -494,10 +554,15 @@ export async function completeReferenceTrack(
 ): Promise<void> {
   validateSignatureAgainstFingerprints(id, fingerprints, mathematicalSignature);
   const fingerprintColumns = encodeFingerprintSet(fingerprints);
+  const comparisonFeatures = encodeComparisonFeatures(id, mathematicalSignature);
   try {
     const database = await openDatabase();
-    const transaction = database.transaction(TRACKS_STORE, 'readwrite');
+    const transaction = database.transaction(
+      [TRACKS_STORE, COMPARISON_FEATURES_STORE],
+      'readwrite',
+    );
     const store = transaction.objectStore(TRACKS_STORE);
+    const comparisonStore = transaction.objectStore(COMPARISON_FEATURES_STORE);
     let operationError: Error | null = null;
     const request = store.get(id) as IDBRequest<StoredReferenceLibraryTrack | undefined>;
     request.onsuccess = () => {
@@ -518,6 +583,7 @@ export async function completeReferenceTrack(
       record.errorDetails = null;
       delete record.processingLeaseExpiresAt;
       store.put(record);
+      comparisonStore.put(comparisonFeatures);
     };
 
     try {
@@ -537,10 +603,15 @@ export async function saveReferenceTrackMathematicalSignature(
   mathematicalSignature: MathematicalAudioSignature,
 ): Promise<void> {
   validateSignatureAgainstFingerprints(id, fingerprints, mathematicalSignature);
+  const comparisonFeatures = encodeComparisonFeatures(id, mathematicalSignature);
   try {
     const database = await openDatabase();
-    const transaction = database.transaction(TRACKS_STORE, 'readwrite');
+    const transaction = database.transaction(
+      [TRACKS_STORE, COMPARISON_FEATURES_STORE],
+      'readwrite',
+    );
     const store = transaction.objectStore(TRACKS_STORE);
+    const comparisonStore = transaction.objectStore(COMPARISON_FEATURES_STORE);
     let operationError: Error | null = null;
     const request = store.get(id) as IDBRequest<StoredReferenceLibraryTrack | undefined>;
     request.onsuccess = () => {
@@ -578,6 +649,7 @@ export async function saveReferenceTrackMathematicalSignature(
       }
       record.mathematicalSignature = mathematicalSignature;
       store.put(record);
+      comparisonStore.put(comparisonFeatures);
     };
 
     try {
@@ -597,8 +669,12 @@ export async function updateReferenceTrackStatus(
 ): Promise<void> {
   try {
     const database = await openDatabase();
-    const transaction = database.transaction(TRACKS_STORE, 'readwrite');
+    const transaction = database.transaction(
+      [TRACKS_STORE, COMPARISON_FEATURES_STORE],
+      'readwrite',
+    );
     const store = transaction.objectStore(TRACKS_STORE);
+    const comparisonStore = transaction.objectStore(COMPARISON_FEATURES_STORE);
     let operationError: Error | null = null;
     const request = store.get(id) as IDBRequest<StoredReferenceLibraryTrack | undefined>;
     request.onsuccess = () => {
@@ -618,6 +694,7 @@ export async function updateReferenceTrackStatus(
       delete record.fingerprintColumns;
       delete record.mathematicalSignature;
       store.put(record);
+      comparisonStore.delete(id);
     };
 
     try {
@@ -633,8 +710,12 @@ export async function updateReferenceTrackStatus(
 export async function recoverInterruptedReferenceTracks(): Promise<number> {
   try {
     const database = await openDatabase();
-    const transaction = database.transaction(TRACKS_STORE, 'readwrite');
+    const transaction = database.transaction(
+      [TRACKS_STORE, COMPARISON_FEATURES_STORE],
+      'readwrite',
+    );
     const store = transaction.objectStore(TRACKS_STORE);
+    const comparisonStore = transaction.objectStore(COMPARISON_FEATURES_STORE);
     let recoveredCount = 0;
     const request = store.getAll() as IDBRequest<StoredReferenceLibraryTrack[]>;
     request.onsuccess = () => {
@@ -654,6 +735,7 @@ export async function recoverInterruptedReferenceTracks(): Promise<number> {
         delete record.fingerprintColumns;
         delete record.mathematicalSignature;
         store.put(record);
+        comparisonStore.delete(record.id);
         recoveredCount += 1;
       }
     };
@@ -760,12 +842,79 @@ export async function getReferenceLibraryMathematicalSignature(
   }
 }
 
+export async function getReferenceLibraryMathematicalComparisonFeatures(
+  id: string,
+): Promise<MathematicalComparisonFeatures | null> {
+  try {
+    const database = await openDatabase();
+    const comparisonTransaction = database.transaction(
+      COMPARISON_FEATURES_STORE,
+      'readonly',
+    );
+    const cachedResult = await Promise.all([
+      requestResult(
+        comparisonTransaction
+          .objectStore(COMPARISON_FEATURES_STORE)
+          .get(id) as IDBRequest<StoredMathematicalComparisonFeatures | undefined>,
+      ),
+      transactionResult(comparisonTransaction),
+    ]);
+    const cached = cachedResult[0];
+    if (
+      cached &&
+      isValidStoredComparisonFeatures(id, cached) &&
+      cached.analysisVersion === FEATURE_EXTRACTION_VERSION
+    ) {
+      return decodeComparisonFeatures(cached);
+    }
+
+    const trackTransaction = database.transaction(TRACKS_STORE, 'readonly');
+    const trackResult = await Promise.all([
+      requestResult(
+        trackTransaction
+          .objectStore(TRACKS_STORE)
+          .get(id) as IDBRequest<StoredReferenceLibraryTrack | undefined>,
+      ),
+      transactionResult(trackTransaction),
+    ]);
+    const record = trackResult[0];
+    if (!record) return null;
+    if (record.processingStatus !== 'completed' || !record.mathematicalSignature) {
+      return null;
+    }
+
+    const signature = record.mathematicalSignature;
+    validateSignatureShape(id, signature);
+    if (signature.analysisVersion !== FEATURE_EXTRACTION_VERSION) {
+      throw new Error(
+        `Mathematical signature for track "${id}" uses an outdated feature-analysis version; reprocess its original audio.`,
+      );
+    }
+    const refreshed = encodeComparisonFeatures(id, signature);
+    const writeTransaction = database.transaction(
+      COMPARISON_FEATURES_STORE,
+      'readwrite',
+    );
+    await Promise.all([
+      requestResult(writeTransaction.objectStore(COMPARISON_FEATURES_STORE).put(refreshed)),
+      transactionResult(writeTransaction),
+    ]);
+    return decodeComparisonFeatures(refreshed);
+  } catch (error) {
+    throw describeStorageError('retrieve mathematical comparison features', error);
+  }
+}
+
 export async function deleteReferenceLibraryTrack(id: string): Promise<void> {
   try {
     const database = await openDatabase();
-    const transaction = database.transaction(TRACKS_STORE, 'readwrite');
+    const transaction = database.transaction(
+      [TRACKS_STORE, COMPARISON_FEATURES_STORE],
+      'readwrite',
+    );
     await Promise.all([
       requestResult(transaction.objectStore(TRACKS_STORE).delete(id)),
+      requestResult(transaction.objectStore(COMPARISON_FEATURES_STORE).delete(id)),
       transactionResult(transaction),
     ]);
   } catch (error) {

@@ -822,6 +822,7 @@ describe('audio fingerprint extraction and matching (synthetic signals)', () => 
     expect(result.strongestLocalSegment?.distinctHashes).toBe(12);
     expect(result.strongestLocalSegment?.queryStartSeconds).toBeCloseTo(0.2, 2);
     expect(result.strongestLocalSegment?.referenceStartSeconds).toBeCloseTo(14.2, 2);
+    expect(result.strongestLocalSegment?.totalQueryFingerprints).toBe(12);
     expect(result.estimatedTimeOffsetSeconds).toBeCloseTo(-14, 2);
     expect(result.strongestLocalSegment?.queryEndSeconds).toBeLessThan(2);
   });
@@ -880,6 +881,28 @@ describe('audio fingerprint extraction and matching (synthetic signals)', () => 
     expect(result.warnings).toContain(
       'Pairings for one or more common hashes were sampled to limit computation.',
     );
+  });
+
+  it('counts unmatched query fingerprints in the strongest segment denominator', () => {
+    const shared = Array.from({ length: 12 }, (_, index) => ({
+      hash: 8_000 + index,
+      timeSeconds: 0.2 + index * 0.08,
+    }));
+    const queryRecords = [
+      ...shared,
+      ...Array.from({ length: 12 }, (_, index) => ({
+        hash: 9_000 + index,
+        timeSeconds: 0.2 + index * 0.08,
+      })),
+    ];
+
+    const result = matchFingerprintSets(
+      createRecordSet(queryRecords, 5),
+      createRecordSet(shared, 5),
+    );
+
+    expect(result.strongestLocalSegment?.distinctQueryFingerprints).toBe(12);
+    expect(result.strongestLocalSegment?.totalQueryFingerprints).toBe(24);
   });
 
   it('keeps scattered accidental hash matches out of a single supported segment', () => {

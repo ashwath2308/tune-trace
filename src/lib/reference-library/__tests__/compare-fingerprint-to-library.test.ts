@@ -108,6 +108,7 @@ function matchResult(
           matchedFingerprintPairs,
           distinctHashes,
           distinctQueryFingerprints: matchedFingerprintPairs,
+          totalQueryFingerprints: matchedFingerprintPairs,
           distinctReferenceFingerprints: matchedFingerprintPairs,
           weightedEvidence: matchedFingerprintPairs,
           meetsSupportRequirements: outcome === 'supported-match',

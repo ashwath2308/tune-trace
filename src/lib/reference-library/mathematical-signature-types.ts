@@ -1,4 +1,5 @@
 import type { AudioFeatureResult } from '../audio-features/feature-types';
+import type { MathematicalComparisonFeatures } from '../audio-features/mathematical-comparison';
 import type {
   DetectedSpectralPeak,
   FingerprintConfiguration,
@@ -27,4 +28,10 @@ export interface MathematicalSignatureDetails {
   fingerprintConfiguration: FingerprintConfiguration | null;
   spectralPeakPreview: DetectedSpectralPeak[];
   fingerprintHashPreview: Uint32Array;
+}
+
+export interface StoredMathematicalComparisonFeatures
+  extends MathematicalComparisonFeatures {
+  trackId: string;
+  comparisonVersion: string;
 }

@@ -1,6 +1,7 @@
 import { Activity, AudioWaveform, Cpu, Music2, Sigma, XCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AudioFeatureVisualizations } from '../components/workspace/AudioFeatureVisualizations';
+import { MathematicalComparisonPanel } from '../components/workspace/MathematicalComparisonPanel';
 import { MathPanel } from '../components/workspace/MathPanel';
 import { Badge } from '../components/ui/Badge';
 import { GlassCard } from '../components/ui/GlassCard';
@@ -164,11 +165,16 @@ export function MathAnalysisPage() {
                 <p>
                   These plots show calculated features for this source only. Chroma is pitch-class
                   energy, not note transcription; detected spectral attacks are not asserted to be
-                  beats. No similarity scoring or fingerprinting is performed.
+                  beats. The pairwise measurements below use these extracted features and are
+                  separate from the fingerprint matcher.
                 </p>
               </div>
 
               <AudioFeatureVisualizations features={features} />
+              <MathematicalComparisonPanel
+                features={features}
+                queryFileName={track.metadata.fileName}
+              />
             </>
           ) : extractionStatus === 'idle' ? (
             <GlassCard className="p-5 text-sm text-[#DDD6FE]/85">
@@ -203,8 +209,9 @@ export function MathAnalysisPage() {
           ))}
         </div>
         <p className="mt-4 text-xs leading-relaxed text-[#A89BBF]">
-          Dynamic time warping, cross-correlation, cosine similarity, beat tracking, and audio
-          fingerprinting are not implemented in this milestone.
+          Cosine similarity, dynamic time warping, and normalized cross-correlation compare
+          mathematical feature representations only; they do not prove that recordings match.
+          Audio fingerprint matching remains a separate analysis.
         </p>
       </GlassCard>
     </div>

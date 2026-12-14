@@ -45,30 +45,33 @@ const mathItems: MathItem[] = [
   },
   {
     id: 'cosine',
-    title: 'Cosine Similarity · Planned',
+    title: 'Cosine Similarity · Mean Chroma',
+    formula: String.raw`\operatorname{cos}(A,B)=\frac{\sum_{p=0}^{11}A_pB_p}{\sqrt{\sum_p A_p^2}\sqrt{\sum_p B_p^2}}`,
     summary:
-      'A possible future comparison measure for feature vectors. It is not calculated in this milestone.',
+      'Compares the two tracks’ aggregate 12-class chroma distributions. The result is a dimensionless similarity value, not a percentage or probability.',
     details:
-      'Cosine similarity can compare vector direction while reducing sensitivity to overall vector scale. TuneTrace currently extracts single-track features only; this score is not part of the engine output.',
-    implemented: false,
+      'A_p and B_p are the sums of normalized per-frame chroma energy for pitch class p across the query and reference. The result is unavailable if either vector has zero norm (for example, silence). It ignores the order of pitch classes over time. Chroma uses the existing 22,050 Hz analysis rate, 2,048-sample Hann FFT, and 512-sample hop.',
+    implemented: true,
   },
   {
     id: 'dtw',
-    title: 'Dynamic Time Warping · Planned',
+    title: 'Dynamic Time Warping · Chroma',
+    formula: String.raw`D(i,j)=\lVert C_i^{(q)}-C_j^{(r)}\rVert_2+\min\{D(i-1,j),D(i,j-1),D(i-1,j-1)\}`,
     summary:
-      'A possible future sequence-alignment method for tempo-flexible comparison. It is not calculated in this milestone.',
+      'Aligns the query and reference 12-class chroma sequences with a monotonic dynamic-programming path; reports accumulated Euclidean cost per path step.',
     details:
-      'Dynamic time warping can align feature sequences that differ in timing. It requires a comparison target and is intentionally not connected yet.',
-    implemented: false,
+      'C_i^(q) and C_j^(r) are normalized 12-value chroma frames from the query and reference. D(i,j) is the lowest cumulative path cost to those frames; the displayed distance is the endpoint cost divided by the selected path length. Frames are averaged to roughly 0.25-second steps, then further averaged with a common stride if needed to cap either sequence at 512 frames. This is a feature distance, not a calibrated similarity score.',
+    implemented: true,
   },
   {
     id: 'crosscorr',
-    title: 'Cross-Correlation · Planned',
+    title: 'Normalized Cross-Correlation · Spectral Flux',
+    formula: String.raw`R_{xy}(\ell)=\frac{\sum_{i\in I_\ell}(x_i-\bar{x})(y_{i+\ell}-\bar{y})}{\sqrt{\sum_{i\in I_\ell}(x_i-\bar{x})^2\sum_{i\in I_\ell}(y_{i+\ell}-\bar{y})^2}}`,
     summary:
-      'A possible future method for locating time-shifted patterns between two signals. It is not calculated in this milestone.',
+      'Finds the maximum normalized correlation over time shifts between the two tracks’ spectral-flux onset-strength sequences.',
     details:
-      'Cross-correlation requires a second signal or reference feature set. The current implementation does not compare the uploaded track against any catalog.',
-    implemented: false,
+      'x and y are the query and reference normalized onset-strength sequences; I_ℓ is their overlapping frame range at lag ℓ, and x̄/ȳ are each complete sequence’s means. Only lags where the overlap covers at least half of the shorter sequence are considered, because very short overlaps correlate strongly by chance. The result includes the coefficient, overlap, and lag in seconds; positive lag means the reference event occurs later than the query event. Sequences use the existing STFT frame hop and the same bounded averaging used for DTW. Zero-variance or silent sequences have no defined coefficient.',
+    implemented: true,
   },
 ];
 
@@ -96,7 +99,7 @@ export function MathPanel({ defaultOpenAll = false }: MathPanelProps) {
           <h2 className="font-display text-base font-semibold text-white">Feature Mathematics</h2>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-wider text-[#C4B5FD]">
-          3 Implemented · 3 Planned
+          6 Implemented
         </span>
       </div>
 

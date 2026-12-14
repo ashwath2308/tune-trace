@@ -111,6 +111,7 @@ export interface MatchedTimeSegment {
   matchedFingerprintPairs: number;
   distinctHashes: number;
   distinctQueryFingerprints: number;
+  totalQueryFingerprints: number;
   distinctReferenceFingerprints: number;
   weightedEvidence: number;
   meetsSupportRequirements: boolean;

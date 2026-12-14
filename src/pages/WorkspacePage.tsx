@@ -7,6 +7,15 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
+import { ComparisonSummaryMessage } from '../components/comparison/ComparisonSummaryMessage';
+import { MatchClassificationBadge } from '../components/comparison/MatchClassificationBadge';
+import { rankReferenceComparisons } from '../lib/reference-library/compare-fingerprint-to-library';
+import {
+  COMPARISON_DISCLAIMER,
+  formatCoveragePercentage,
+  groupRankedComparisons,
+  summarizeComparisonSession,
+} from '../lib/reference-library/match-classification';
 import { Badge } from '../components/ui/Badge';
 import { GlassCard } from '../components/ui/GlassCard';
 import { GlowButton } from '../components/ui/GlowButton';
@@ -69,6 +78,12 @@ export function WorkspacePage() {
     referenceComparison?.query?.fingerprintTrackId === currentFingerprintTrack?.id
       ? referenceComparison
       : null;
+  const currentGroups = groupRankedComparisons(
+    rankReferenceComparisons(currentComparison?.results ?? []),
+  );
+  const currentSummary = currentComparison
+    ? summarizeComparisonSession(currentComparison)
+    : null;
 
   return (
     <div className="mx-auto max-w-[1440px]">
@@ -226,6 +241,44 @@ export function WorkspacePage() {
                   Checked {currentComparison.checkedReferenceCount} of{' '}
                   {currentComparison.eligibleReferenceCount} eligible references.
                 </p>
+              )}
+              {currentComparison && (
+                <div className="mt-4 space-y-3 empty:hidden">
+                  <ComparisonSummaryMessage session={currentComparison} />
+                  {currentSummary === 'empty-library' && (
+                    <p className="text-sm text-[#EDE9FE]" role="status">
+                      Your reference library is empty, so nothing was compared. Add reference
+                      tracks under Build Library, then compare again.
+                    </p>
+                  )}
+                  {currentGroups.length > 0 && (
+                    <ul className="space-y-2" aria-label="Reference classifications">
+                      {currentGroups.flatMap(({ items }) =>
+                        items.map(({ comparison, classification, coverage }) => (
+                          <li
+                            key={comparison.reference.id}
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 px-3 py-2"
+                          >
+                            <span className="min-w-0 truncate text-sm text-white">
+                              {comparison.reference.title}
+                            </span>
+                            <span className="flex items-center gap-2 font-mono text-xs text-[#DDD6FE]">
+                              {coverage
+                                ? formatCoveragePercentage(coverage.percentage)
+                                : 'No percentage'}
+                              <MatchClassificationBadge classification={classification} />
+                            </span>
+                          </li>
+                        )),
+                      )}
+                    </ul>
+                  )}
+                  {currentGroups.length > 0 && (
+                    <p className="text-xs leading-relaxed text-[#DDD6FE]/75">
+                      {COMPARISON_DISCLAIMER}
+                    </p>
+                  )}
+                </div>
               )}
               {currentComparison?.status === 'cancelled' && (
                 <p className="mt-4 text-xs text-amber-100" role="status">
