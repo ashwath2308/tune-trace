@@ -478,16 +478,16 @@ export function BuildLibraryPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#DDD6FE]/14 pb-6 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#4B4F55] pb-6 sm:flex-row sm:items-end">
         <div>
           <Badge tone="violet" className="mb-3">
-            <Database className="h-3 w-3 text-[#67E8F9]" />
+            <Database className="h-3 w-3 text-[#C98552]" />
             Reference Catalog
           </Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F8F2E9] sm:text-3xl">
             Build Local Reference Library
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#DDD6FE]/90">
+          <p className="mt-2 max-w-2xl text-sm text-[#B3B6BA]">
             Store fingerprints for music you own, have permission to use, or are licensed to store.
             Mathematical signatures and fingerprints stay in this browser on this device and are
             not synchronized.
@@ -502,40 +502,40 @@ export function BuildLibraryPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <GlassCard className="flex items-center gap-3.5 p-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6FE]/35 bg-[#8B5CF6]/20 text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4B4F55] bg-[#C98552]/20 text-[#F8F2E9]">
             <Layers className="h-4 w-4" />
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#DDD6FE]/80">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#B3B6BA]">
               Library Tracks
             </p>
-            <p className="font-display text-lg font-semibold text-white">
+            <p className="font-display text-lg font-semibold text-[#F8F2E9]">
               {libraryTracks.length} {libraryTracks.length === 1 ? 'Track' : 'Tracks'}
             </p>
           </div>
         </GlassCard>
 
         <GlassCard className="flex items-center gap-3.5 p-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6FE]/35 bg-[#8B5CF6]/20 text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4B4F55] bg-[#C98552]/20 text-[#F8F2E9]">
             <HardDrive className="h-4 w-4" />
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#DDD6FE]/80">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#B3B6BA]">
               Storage Scope
             </p>
-            <p className="font-display text-lg font-semibold text-white">This Browser Only</p>
+            <p className="font-display text-lg font-semibold text-[#F8F2E9]">This Browser Only</p>
           </div>
         </GlassCard>
 
         <GlassCard className="flex items-center gap-3.5 p-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6FE]/35 bg-[#1A1030] text-[#67E8F9]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4B4F55] bg-[#34373B] text-[#C98552]">
             <Lock className="h-4 w-4" />
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#DDD6FE]/80">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#B3B6BA]">
               Processing
             </p>
-            <p className="font-display text-lg font-semibold text-white">Local · No Sync</p>
+            <p className="font-display text-lg font-semibold text-[#F8F2E9]">Local · No Sync</p>
           </div>
         </GlassCard>
       </div>
@@ -552,10 +552,10 @@ export function BuildLibraryPage() {
 
       <GlassCard accent="violet" className="p-5 sm:p-7">
         <div className="mb-5">
-          <h2 className="font-display text-lg font-semibold text-white">
+          <h2 className="font-display text-lg font-semibold text-[#F8F2E9]">
             Add reference audio
           </h2>
-          <p className="mt-1 text-sm text-[#DDD6FE]/85">
+          <p className="mt-1 text-sm text-[#B3B6BA]">
             Select one or more MP3 or WAV files. Each file is validated, decoded locally, and
             analyzed for a mathematical signature and fingerprints in one Web Worker pass.
             Original audio is not saved.
@@ -576,14 +576,14 @@ export function BuildLibraryPage() {
 
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <label className="block">
-            <span className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#DDD6FE]/85">
+            <span className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#B3B6BA]">
               Artist name (optional, applies to this batch)
             </span>
             <input
               type="text"
               value={artistName}
               onChange={(event) => setArtistName(event.currentTarget.value)}
-              className="w-full rounded-xl border border-[#DDD6FE]/20 bg-[#0B0615]/85 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-[#A89BBF] focus:border-[#C4B5FD]/70 focus:ring-2 focus:ring-[#8B5CF6]/25"
+              className="w-full rounded-xl border border-[#4B4F55] bg-[#181A1C]/85 px-3.5 py-2.5 text-sm text-[#F8F2E9] outline-none placeholder:text-[#B3B6BA] focus:border-[#C98552] focus:ring-2 focus:ring-[#C98552]/25"
               placeholder="Leave blank if unknown"
               disabled={isProcessing}
             />
@@ -600,7 +600,7 @@ export function BuildLibraryPage() {
               Select MP3/WAV files
             </GlowButton>
             {selectedFiles.length > 0 && (
-              <span className="pb-2 font-mono text-xs text-[#DDD6FE]/80">
+              <span className="pb-2 font-mono text-xs text-[#B3B6BA]">
                 {selectedFiles.length} selected
               </span>
             )}
@@ -612,10 +612,10 @@ export function BuildLibraryPage() {
             {selectedFiles.map((selected) => (
               <div
                 key={selected.id}
-                className="flex flex-col gap-2 rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/70 p-3 sm:flex-row sm:items-center"
+                className="flex flex-col gap-2 rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-3 sm:flex-row sm:items-center"
               >
-                <p className="flex min-w-0 items-center gap-2 text-xs text-[#DDD6FE]/80 sm:w-1/3">
-                  <FileAudio className="h-4 w-4 shrink-0 text-[#67E8F9]" />
+                <p className="flex min-w-0 items-center gap-2 text-xs text-[#B3B6BA] sm:w-1/3">
+                  <FileAudio className="h-4 w-4 shrink-0 text-[#C98552]" />
                   <span className="truncate">{selected.file.name}</span>
                 </p>
                 <label className="flex-1">
@@ -633,7 +633,7 @@ export function BuildLibraryPage() {
                         ),
                       );
                     }}
-                    className="w-full rounded-lg border border-[#DDD6FE]/15 bg-[#090510] px-3 py-2 text-sm text-white outline-none focus:border-[#C4B5FD]/70"
+                    className="w-full rounded-lg border border-[#4B4F55] bg-[#1F2123] px-3 py-2 text-sm text-[#F8F2E9] outline-none focus:border-[#C98552]"
                     placeholder="Track title"
                     disabled={isProcessing}
                   />
@@ -674,14 +674,14 @@ export function BuildLibraryPage() {
             </GlowButton>
           )}
           {isLoading && (
-            <span className="inline-flex items-center gap-2 text-xs text-[#DDD6FE]/75">
+            <span className="inline-flex items-center gap-2 text-xs text-[#B3B6BA]">
               <LoaderCircle className="h-4 w-4 animate-spin" />
               Loading local library…
             </span>
           )}
         </div>
 
-        <p className="mt-4 text-[11px] leading-relaxed text-[#A89BBF]">
+        <p className="mt-4 text-[11px] leading-relaxed text-[#B3B6BA]">
           IndexedDB stores compact typed-array analysis data, fingerprints, and track metadata
           on this device only. It does not store the decoded PCM audio or original files. Large
           signatures can use substantial browser storage; quota errors are reported without
@@ -693,16 +693,16 @@ export function BuildLibraryPage() {
         <GlassCard className="p-5 sm:p-6" aria-live="polite">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-lg font-semibold text-white">
+              <h2 className="font-display text-lg font-semibold text-[#F8F2E9]">
                 Upload processing
               </h2>
-              <p className="mt-1 font-mono text-xs text-[#DDD6FE]/75">
+              <p className="mt-1 font-mono text-xs text-[#B3B6BA]">
                 {completedBatchCount} of {jobs.length} finished
               </p>
             </div>
             {isProcessing && (
-              <span className="inline-flex items-center gap-2 text-xs text-[#DDD6FE]/80">
-                <LoaderCircle className="h-4 w-4 animate-spin text-[#67E8F9]" />
+              <span className="inline-flex items-center gap-2 text-xs text-[#B3B6BA]">
+                <LoaderCircle className="h-4 w-4 animate-spin text-[#C98552]" />
                 Processing locally
               </span>
             )}
@@ -712,28 +712,28 @@ export function BuildLibraryPage() {
             {jobs.map((job) => (
               <li
                 key={job.id}
-                className="rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/75 p-4"
+                className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/75 p-4"
               >
                 <div className="flex items-start gap-3">
                   {job.status === 'completed' ? (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C98552]" />
                   ) : job.status === 'failed' ? (
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
                   ) : job.status === 'analyzing' || job.status === 'decoding' ? (
-                    <LoaderCircle className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-[#67E8F9]" />
+                    <LoaderCircle className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-[#C98552]" />
                   ) : (
-                    <FileAudio className="mt-0.5 h-4 w-4 shrink-0 text-[#A89BBF]" />
+                    <FileAudio className="mt-0.5 h-4 w-4 shrink-0 text-[#B3B6BA]" />
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-display text-sm font-semibold text-white">
+                    <p className="truncate font-display text-sm font-semibold text-[#F8F2E9]">
                       {job.title}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-[#DDD6FE]/75">
+                    <p className="mt-1 font-mono text-[11px] text-[#B3B6BA]">
                       {job.fileName} · {getJobStatusLabel(job.status)}
                     </p>
                     {job.status === 'analyzing' && job.progress !== null && (
                       <div
-                        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#090510]"
+                        className="mt-3 h-1.5 w-full overflow-hidden bg-[#1F2123]"
                         role="progressbar"
                         aria-label={`Signature and fingerprint progress for ${job.fileName}`}
                         aria-valuenow={Math.round(job.progress)}
@@ -741,7 +741,7 @@ export function BuildLibraryPage() {
                         aria-valuemax={100}
                       >
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#C4B5FD] to-[#67E8F9]"
+                          className="h-full bg-[#C98552]"
                           style={{
                             width: `${Math.min(100, Math.max(0, job.progress))}%`,
                           }}
@@ -749,12 +749,12 @@ export function BuildLibraryPage() {
                       </div>
                     )}
                     {job.status === 'completed' && job.fingerprintCount !== null && (
-                      <p className="mt-1 text-xs text-[#DDD6FE]">
+                      <p className="mt-1 text-xs text-[#B3B6BA]">
                         {job.fingerprintCount.toLocaleString()} fingerprints and mathematical signature saved
                       </p>
                     )}
                     {job.status === 'duplicate' && (
-                      <p className="mt-1 text-xs text-amber-200">
+                      <p className="mt-1 text-xs text-[#EBC6A5]">
                         Exact duplicate skipped
                         {job.duplicateTitle ? `; already stored as “${job.duplicateTitle}”.` : '.'}
                       </p>
@@ -775,17 +775,17 @@ export function BuildLibraryPage() {
       <section aria-labelledby="library-heading">
         <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#DDD6FE]/80">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#B3B6BA]">
               Persistent reference tracks
             </p>
-            <h2 id="library-heading" className="mt-1 font-display text-xl font-semibold text-white">
+            <h2 id="library-heading" className="mt-1 font-display text-xl font-semibold text-[#F8F2E9]">
               Your Library
             </h2>
           </div>
           {libraryTracks.length > 0 && (
             <label className="relative block sm:w-72">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A89BBF]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B3B6BA]"
                 aria-hidden="true"
               />
               <input
@@ -794,14 +794,14 @@ export function BuildLibraryPage() {
                 onChange={(event) => setSearchText(event.currentTarget.value)}
                 aria-label="Search reference library"
                 placeholder="Search title, artist, filename"
-                className="w-full rounded-xl border border-[#DDD6FE]/20 bg-[#0B0615]/85 py-2.5 pl-9 pr-3 text-sm text-white outline-none placeholder:text-[#A89BBF] focus:border-[#C4B5FD]/70"
+                className="w-full rounded-xl border border-[#4B4F55] bg-[#181A1C]/85 py-2.5 pl-9 pr-3 text-sm text-[#F8F2E9] outline-none placeholder:text-[#B3B6BA] focus:border-[#C98552]"
               />
             </label>
           )}
         </div>
 
         {isLoading ? (
-          <GlassCard className="flex items-center justify-center gap-2 p-8 text-sm text-[#DDD6FE]/80">
+          <GlassCard className="flex items-center justify-center gap-2 p-8 text-sm text-[#B3B6BA]">
             <LoaderCircle className="h-4 w-4 animate-spin" />
             Loading library records…
           </GlassCard>
@@ -828,24 +828,24 @@ export function BuildLibraryPage() {
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div className="flex min-w-0 items-start gap-3">
                       {track.processingStatus === 'completed' ? (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C98552]" />
                       ) : track.processingStatus === 'processing' ? (
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EBC6A5]" />
                       ) : (
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
                       )}
                       <div className="min-w-0">
-                        <h3 className="truncate font-display text-base font-semibold text-white">
+                        <h3 className="truncate font-display text-base font-semibold text-[#F8F2E9]">
                           {track.title}
                         </h3>
-                        <p className="mt-0.5 text-sm text-[#DDD6FE]/80">
+                        <p className="mt-0.5 text-sm text-[#B3B6BA]">
                           {track.artistName || 'Artist not provided'}
                         </p>
-                        <p className="mt-1 truncate font-mono text-[11px] text-[#A89BBF]">
+                        <p className="mt-1 truncate font-mono text-[11px] text-[#B3B6BA]">
                           {track.originalFilename} · {formatDuration(track.durationSeconds)} ·{' '}
                           {(track.sampleRate / 1000).toFixed(1)} kHz · Added {formatDate(track.dateAdded)}
                         </p>
-                        <p className="mt-1 text-xs text-[#DDD6FE]/85">
+                        <p className="mt-1 text-xs text-[#B3B6BA]">
                           {getLibraryStatusLabel(track.processingStatus)} ·{' '}
                           {track.fingerprintCount.toLocaleString()} fingerprints
                           {track.fingerprintAlgorithmVersion &&
@@ -866,7 +866,7 @@ export function BuildLibraryPage() {
                                 currentTrackId === track.id ? null : track.id,
                               )
                             }
-                            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#67E8F9]/25 bg-[#67E8F9]/5 px-3 py-2 text-xs font-medium text-[#CFFAFE] transition-colors hover:bg-[#67E8F9]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#67E8F9]/60"
+                            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#B85C3E] bg-[#C98552]/5 px-3 py-2 text-xs font-medium text-[#EBC6A5] transition-colors hover:bg-[#C98552]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98552]/60"
                           >
                             <Sigma className="h-3.5 w-3.5" />
                             {expandedSignatureTrackId === track.id

@@ -48,24 +48,24 @@ function MatchTimeline({
   const widthPercent = Math.max(1, endPercent - startPercent);
 
   return (
-    <div className="rounded-lg border border-[#DDD6FE]/10 bg-[#0B0615]/70 p-3">
+    <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
       <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium text-white">{label}</span>
-        <span className="font-mono text-[#DDD6FE]/80">
+        <span className="font-medium text-[#F8F2E9]">{label}</span>
+        <span className="font-mono text-[#B3B6BA]">
           {formatTime(startSeconds)}–{formatTime(endSeconds)}
         </span>
       </div>
       <div
         role="img"
         aria-label={`${label} matching region from ${formatTime(startSeconds)} to ${formatTime(endSeconds)} of ${formatTime(durationSeconds)}.`}
-        className="relative mt-2 h-3 overflow-hidden rounded-full bg-[#2D2142]"
+        className="relative mt-2 h-3 overflow-hidden bg-[#34373B]"
       >
         <span
-          className="absolute inset-y-0 rounded-full bg-gradient-to-r from-[#67E8F9] to-[#A78BFA] shadow-[0_0_12px_rgba(103,232,249,0.55)]"
+          className="absolute inset-y-0 bg-[#C98552]"
           style={{ left: `${startPercent}%`, width: `${widthPercent}%` }}
         />
       </div>
-      <div className="mt-1 flex justify-between font-mono text-[10px] text-[#A89BBF]">
+      <div className="mt-1 flex justify-between font-mono text-[10px] text-[#B3B6BA]">
         <span>0s</span>
         <span>{formatTime(durationSeconds)}</span>
       </div>
@@ -110,27 +110,27 @@ function ComparisonCard({
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] text-[#A89BBF]">Rank {rank}</span>
+            <span className="font-mono text-[11px] text-[#B3B6BA]">Rank {rank}</span>
             <MatchClassificationBadge classification={classification} />
           </div>
-          <h4 className="mt-2 truncate font-display text-base font-semibold text-white">
+          <h4 className="mt-2 truncate font-display text-base font-semibold text-[#F8F2E9]">
             {comparison.reference.title}
           </h4>
-          <p className="mt-0.5 text-sm text-[#DDD6FE]/80">
+          <p className="mt-0.5 text-sm text-[#B3B6BA]">
             {comparison.reference.artistName || 'Artist not provided'} ·{' '}
             {comparison.reference.originalFilename}
           </p>
-          <p className="mt-1 break-all font-mono text-[10px] text-[#A89BBF]">
+          <p className="mt-1 break-all font-mono text-[10px] text-[#B3B6BA]">
             Reference ID: {comparison.reference.id}
           </p>
         </div>
-        <p className="shrink-0 font-mono text-[11px] text-[#A89BBF]">
+        <p className="shrink-0 font-mono text-[11px] text-[#B3B6BA]">
           {(comparison.reference.sampleRate / 1000).toFixed(1)} kHz ·{' '}
           {comparison.reference.durationSeconds.toFixed(1)} s
         </p>
       </div>
 
-      <p className="mt-3 text-sm text-[#EDE9FE]">
+      <p className="mt-3 text-sm text-[#F8F2E9]">
         {MATCH_CLASSIFICATION_TEXT[classification].explanation}
       </p>
 
@@ -144,11 +144,11 @@ function ComparisonCard({
       {match && (
         <>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <div className="rounded-xl border border-cyan-200/20 bg-[#0B0615]/75 px-3 py-2.5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[#A89BBF]">
+            <div className="rounded-xl border border-[#B85C3E] bg-[#181A1C]/75 px-3 py-2.5">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#B3B6BA]">
                 Fingerprint match
               </p>
-              <p className="mt-1 font-display text-lg font-semibold text-white">
+              <p className="mt-1 font-display text-lg font-semibold text-[#F8F2E9]">
                 {fingerprintCoverage
                   ? formatCoveragePercentage(fingerprintCoverage.percentage)
                   : strongestSegment
@@ -189,19 +189,19 @@ function ComparisonCard({
                 aria-valuenow={fingerprintCoverage.percentage}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="h-2 overflow-hidden rounded-full bg-[#0B0615]"
+                className="h-2 overflow-hidden bg-[#181A1C]"
               >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#C4B5FD] to-[#67E8F9]"
+                  className="h-full bg-[#C98552]"
                   style={{ width: `${fingerprintCoverage.percentage}%` }}
                 />
               </div>
-              <p className="mt-1 text-[11px] text-[#A89BBF]">
+              <p className="mt-1 text-[11px] text-[#B3B6BA]">
                 {fingerprintCoverage.matchedFingerprints.toLocaleString()} of{' '}
                 {fingerprintCoverage.totalQueryFingerprints.toLocaleString()} distinct query
                 fingerprints in the strongest segment
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#DDD6FE]/75">
+              <p className="mt-1 text-xs leading-relaxed text-[#B3B6BA]">
                 Percentage of distinct query fingerprints in this segment that were matched in
                 the reference track. This is an audio fingerprint coverage measurement, not a
                 probability of copying or copyright infringement.
@@ -209,7 +209,7 @@ function ComparisonCard({
             </div>
           )}
 
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#DDD6FE]/85">
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#B3B6BA]">
             <span>
               Query / reference fingerprints: {match.queryFingerprintCount} /{' '}
               {match.referenceFingerprintCount}
@@ -221,18 +221,18 @@ function ComparisonCard({
 
           {strongestSegment && (
             <section
-              className="mt-4 rounded-xl border border-cyan-200/20 bg-[#0B0615]/75 p-4"
+              className="mt-4 rounded-xl border border-[#B85C3E] bg-[#181A1C]/75 p-4"
               aria-label="Strongest local fingerprint match"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h5 className="text-sm font-semibold text-white">
+                <h5 className="text-sm font-semibold text-[#F8F2E9]">
                   Strongest local match
                 </h5>
                 <span
                   className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase ${
                     strongestSegment.meetsSupportRequirements
-                      ? 'border-emerald-300/30 bg-emerald-400/10 text-emerald-100'
-                      : 'border-violet-300/30 bg-violet-400/10 text-violet-100'
+                      ? 'border-[#B85C3E] bg-[#C98552]/10 text-[#EBC6A5]'
+                      : 'border-[#B85C3E] bg-[#C98552]/10 text-[#F8F2E9]'
                   }`}
                 >
                   {strongestSegment.meetsSupportRequirements
@@ -240,7 +240,7 @@ function ComparisonCard({
                     : 'Inconclusive local evidence'}
                 </span>
               </div>
-              <p className="mt-2 text-xs text-[#DDD6FE]/85">
+              <p className="mt-2 text-xs text-[#B3B6BA]">
                 {strongestSegment.distinctHashes.toLocaleString()} distinct hashes ·{' '}
                 {strongestSegment.matchedFingerprintPairs.toLocaleString()}{' '}
                 matched pairs · {strongestDuration.toFixed(3)}s matched span · offset{' '}
@@ -262,7 +262,7 @@ function ComparisonCard({
                 />
               </div>
               {!strongestSegment.meetsSupportRequirements && isSupported && (
-                <p className="mt-2 text-xs text-amber-100/85">
+                <p className="mt-2 text-xs text-[#EBC6A5]">
                   This is the highest-evidence region; another local region meets the
                   matcher&apos;s support requirements.
                 </p>
@@ -271,12 +271,12 @@ function ComparisonCard({
           )}
 
           {match.evidence.reason && (
-            <p className="mt-3 text-xs leading-relaxed text-[#DDD6FE]/80">
+            <p className="mt-3 text-xs leading-relaxed text-[#B3B6BA]">
               Matcher note: {match.evidence.reason}
             </p>
           )}
           {match.warnings.length > 0 && (
-            <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-amber-100/85">
+            <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-[#EBC6A5]">
               {match.warnings.map((warning, index) => (
                 <li key={`${warning}-${index}`}>{warning}</li>
               ))}
@@ -284,17 +284,17 @@ function ComparisonCard({
           )}
 
           {additionalSegments.length > 0 && (
-            <details className="mt-4 rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/65 p-3">
-              <summary className="cursor-pointer text-sm font-medium text-white">
+            <details className="mt-4 rounded-xl border border-[#4B4F55] bg-[#181A1C]/65 p-3">
+              <summary className="cursor-pointer text-sm font-medium text-[#F8F2E9]">
                 Additional local matches ({additionalSegments.length})
               </summary>
               <ol className="mt-3 space-y-3">
                 {additionalSegments.map((segment, index) => (
                   <li
                     key={`${segment.queryStartSeconds}-${segment.referenceStartSeconds}-${index}`}
-                    className="rounded-lg border border-[#DDD6FE]/10 bg-[#120B20] p-3 text-xs text-[#DDD6FE]/90"
+                    className="rounded-lg border border-[#4B4F55] bg-[#181A1C] p-3 text-xs text-[#B3B6BA]"
                   >
-                    <p className="font-semibold text-white">
+                    <p className="font-semibold text-[#F8F2E9]">
                       Local match {index + 2} ·{' '}
                       {segment.meetsSupportRequirements
                         ? 'supported evidence'
@@ -319,7 +319,7 @@ function ComparisonCard({
             </details>
           )}
           {!strongestSegment && (
-            <p className="mt-3 text-xs text-[#A89BBF]">
+            <p className="mt-3 text-xs text-[#B3B6BA]">
               No coherent local fingerprint region was found.
             </p>
           )}
@@ -331,9 +331,9 @@ function ComparisonCard({
 
 function EvidenceValue({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/75 px-3 py-2.5">
-      <p className="font-mono text-[10px] uppercase tracking-wider text-[#A89BBF]">{label}</p>
-      <p className="mt-1 font-display text-lg font-semibold text-white">
+    <div className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/75 px-3 py-2.5">
+      <p className="font-mono text-[10px] uppercase tracking-wider text-[#B3B6BA]">{label}</p>
+      <p className="mt-1 font-display text-lg font-semibold text-[#F8F2E9]">
         {typeof value === 'number' ? value.toLocaleString() : value}
       </p>
     </div>
@@ -343,8 +343,8 @@ function EvidenceValue({ label, value }: { label: string; value: number | string
 function ComparisonStatus({ session }: { session: ReferenceComparisonSession }) {
   if (session.status === 'running') {
     return (
-      <p className="flex items-center gap-2 text-sm text-[#DDD6FE]/85" role="status">
-        <LoaderCircle className="h-4 w-4 animate-spin text-[#67E8F9]" />
+      <p className="flex items-center gap-2 text-sm text-[#B3B6BA]" role="status">
+        <LoaderCircle className="h-4 w-4 animate-spin text-[#C98552]" />
         Comparing reference {session.checkedReferenceCount + 1} of{' '}
         {session.eligibleReferenceCount}
         {session.currentReferenceTitle ? ` · ${session.currentReferenceTitle}` : ''}
@@ -353,7 +353,7 @@ function ComparisonStatus({ session }: { session: ReferenceComparisonSession }) 
   }
   if (session.status === 'completed') {
     return (
-      <p className="flex items-center gap-2 text-sm text-emerald-100" role="status">
+      <p className="flex items-center gap-2 text-sm text-[#EBC6A5]" role="status">
         <CheckCircle2 className="h-4 w-4" />
         Checked {session.checkedReferenceCount} of {session.eligibleReferenceCount} eligible
         reference tracks.
@@ -362,7 +362,7 @@ function ComparisonStatus({ session }: { session: ReferenceComparisonSession }) 
   }
   if (session.status === 'cancelled') {
     return (
-      <p className="flex items-center gap-2 text-sm text-amber-100" role="status">
+      <p className="flex items-center gap-2 text-sm text-[#EBC6A5]" role="status">
         <MinusCircle className="h-4 w-4" />
         Comparison cancelled after {session.checkedReferenceCount} reference tracks.
       </p>
@@ -391,16 +391,16 @@ export function ResultPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#DDD6FE]/14 pb-6 sm:flex-row sm:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#4B4F55] pb-6 sm:flex-row sm:items-end">
         <div>
           <Badge tone="violet" className="mb-3">
-            <FileSearch className="h-3 w-3 text-[#67E8F9]" />
+            <FileSearch className="h-3 w-3 text-[#C98552]" />
             Local Reference Comparison
           </Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F8F2E9] sm:text-3xl">
             Comparison Results
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#DDD6FE]/90">
+          <p className="mt-2 max-w-2xl text-sm text-[#B3B6BA]">
             Matcher evidence from the selected local reference library. Results are not a legal
             determination or an originality guarantee.
           </p>
@@ -439,14 +439,14 @@ export function ResultPage() {
       ) : (
         <div className="space-y-6">
           <GlassCard accent="violet" className="p-5 sm:p-6">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#DDD6FE]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#B3B6BA]">
               Query track
             </p>
-            <h2 className="mt-1 break-all font-display text-lg font-semibold text-white">
+            <h2 className="mt-1 break-all font-display text-lg font-semibold text-[#F8F2E9]">
               {session.query?.fileName ?? 'Query metadata unavailable'}
             </h2>
             {session.query && (
-              <p className="mt-1 text-sm text-[#DDD6FE]/85">
+              <p className="mt-1 text-sm text-[#B3B6BA]">
                 {session.query.durationSeconds.toFixed(1)} s ·{' '}
                 {(session.query.sampleRate / 1000).toFixed(1)} kHz ·{' '}
                 {session.query.fingerprintCount.toLocaleString()} fingerprints
@@ -455,7 +455,7 @@ export function ResultPage() {
             <div className="mt-4">
               <ComparisonStatus session={session} />
             </div>
-            <p className="mt-3 text-xs text-[#DDD6FE]/75">
+            <p className="mt-3 text-xs text-[#B3B6BA]">
               Reference tracks checked: {session.checkedReferenceCount} /{' '}
               {session.eligibleReferenceCount} eligible
               {session.skippedReferenceCount > 0 &&
@@ -495,7 +495,7 @@ export function ResultPage() {
           <ComparisonSummaryMessage session={session} />
           {session.status === 'cancelled' && !hasMatch && (
             <div
-              className="rounded-xl border border-amber-300/25 bg-amber-400/5 px-4 py-3 text-sm text-amber-100"
+              className="rounded-xl border border-[#B85C3E] bg-[#C98552]/5 px-4 py-3 text-sm text-[#EBC6A5]"
               role="status"
             >
               No supported match was reported before cancellation. Unchecked references may
@@ -508,11 +508,11 @@ export function ResultPage() {
               <div className="mb-4">
                 <h2
                   id="ranked-comparisons-heading"
-                  className="font-display text-xl font-semibold text-white"
+                  className="font-display text-xl font-semibold text-[#F8F2E9]"
                 >
                   Reference comparisons
                 </h2>
-                <p className="mt-1 text-xs text-[#DDD6FE]/75">
+                <p className="mt-1 text-xs text-[#B3B6BA]">
                   Grouped by classification. Rank is separate: it orders every reference by its
                   strongest local matching evidence. The percentage thresholds are provisional
                   display rules, not validated accuracy boundaries.
@@ -523,12 +523,12 @@ export function ResultPage() {
                   <section key={classification} aria-labelledby={`group-${classification}`}>
                     <h3
                       id={`group-${classification}`}
-                      className="mb-3 font-display text-base font-semibold text-white"
+                      className="mb-3 font-display text-base font-semibold text-[#F8F2E9]"
                     >
                       {classification === 'processing-error'
                         ? 'Processing errors'
                         : MATCH_CLASSIFICATION_TEXT[classification].status}{' '}
-                      <span className="font-mono text-xs text-[#A89BBF]">({items.length})</span>
+                      <span className="font-mono text-xs text-[#B3B6BA]">({items.length})</span>
                     </h3>
                     <ol className="space-y-3">
                       {items.map((item) => (
@@ -547,7 +547,7 @@ export function ResultPage() {
             </section>
           )}
 
-          <p className="rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/70 px-4 py-3 text-xs leading-relaxed text-[#DDD6FE]/85">
+          <p className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 px-4 py-3 text-xs leading-relaxed text-[#B3B6BA]">
             {COMPARISON_DISCLAIMER}
           </p>
         </div>

@@ -104,16 +104,16 @@ export function WorkspacePage() {
         {/* Main Content */}
         <div className="space-y-6 xl:col-span-8">
           {/* Greeting Header */}
-          <div className="flex flex-col justify-between gap-3 border-b border-[#DDD6FE]/12 pb-5 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#4B4F55] pb-5 sm:flex-row sm:items-end">
             <div>
               <Badge tone="violet" className="mb-3">
-                <Sparkles className="h-3 w-3 text-[#67E8F9]" />
+                <Sparkles className="h-3 w-3 text-[#C98552]" />
                 AI Audio Analysis Studio
               </Badge>
-              <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-[#F8F2E9] sm:text-3xl">
                 Ready to analyse your music?
               </h1>
-              <p className="mt-1.5 text-sm text-[#DDD6FE]/85 sm:text-base">
+              <p className="mt-1.5 text-sm text-[#B3B6BA] sm:text-base">
                 Upload your track and let TuneTrace explore its musical characteristics.
               </p>
             </div>
@@ -134,7 +134,10 @@ export function WorkspacePage() {
 
           {/* Existing Landing Page Animation Reused as Primary Workspace Visual */}
           <WaveformVisualizer
-            speedMultiplier={isPlaying || extractionStatus === 'running' ? 1.45 : 1}
+            speedMultiplier={extractionStatus === 'running' ? 1.45 : 1}
+            followAudio={track !== null}
+            isAudioPlaying={isPlaying}
+            analyserNode={analyserNode}
           />
 
           {/* Separate Actual Uploaded Audio Waveform & Frequency Spectrum */}
@@ -173,17 +176,17 @@ export function WorkspacePage() {
             <GlassCard accent="cyan" className="p-5 sm:p-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#DDD6FE]">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#B3B6BA]">
                     Local Reference Comparison
                   </p>
-                  <h2 className="mt-1 font-display text-lg font-semibold text-white">
+                  <h2 className="mt-1 font-display text-lg font-semibold text-[#F8F2E9]">
                     Compare against your library
                   </h2>
-                  <p className="mt-1 text-sm text-[#DDD6FE]/85">
+                  <p className="mt-1 text-sm text-[#B3B6BA]">
                     Compare this query track with completed references stored in this browser.
                     Audio and fingerprints stay local.
                   </p>
-                  <p className="mt-2 font-mono text-xs text-[#DDD6FE]/80">
+                  <p className="mt-2 font-mono text-xs text-[#B3B6BA]">
                     {currentFingerprintTrack.processingStatus === 'completed'
                       ? `${currentFingerprintTrack.fingerprintCount?.toLocaleString() ?? 0} query fingerprints ready`
                       : currentFingerprintTrack.processingStatus === 'running'
@@ -224,8 +227,8 @@ export function WorkspacePage() {
               </div>
 
               {currentComparison?.status === 'running' && (
-                <div className="mt-4 flex items-center gap-2 text-xs text-[#DDD6FE]/85" aria-live="polite">
-                  <LoaderCircle className="h-4 w-4 animate-spin text-[#67E8F9]" />
+                <div className="mt-4 flex items-center gap-2 text-xs text-[#B3B6BA]" aria-live="polite">
+                  <LoaderCircle className="h-4 w-4 animate-spin text-[#C98552]" />
                   <span>
                     Checked {currentComparison.checkedReferenceCount} of{' '}
                     {currentComparison.eligibleReferenceCount} eligible references
@@ -236,7 +239,7 @@ export function WorkspacePage() {
                 </div>
               )}
               {currentComparison?.status === 'completed' && (
-                <p className="mt-4 flex items-center gap-2 text-xs text-emerald-100" role="status">
+                <p className="mt-4 flex items-center gap-2 text-xs text-[#EBC6A5]" role="status">
                   <CheckCircle2 className="h-4 w-4" />
                   Checked {currentComparison.checkedReferenceCount} of{' '}
                   {currentComparison.eligibleReferenceCount} eligible references.
@@ -246,7 +249,7 @@ export function WorkspacePage() {
                 <div className="mt-4 space-y-3 empty:hidden">
                   <ComparisonSummaryMessage session={currentComparison} />
                   {currentSummary === 'empty-library' && (
-                    <p className="text-sm text-[#EDE9FE]" role="status">
+                    <p className="text-sm text-[#F8F2E9]" role="status">
                       Your reference library is empty, so nothing was compared. Add reference
                       tracks under Build Library, then compare again.
                     </p>
@@ -257,12 +260,12 @@ export function WorkspacePage() {
                         items.map(({ comparison, classification, coverage }) => (
                           <li
                             key={comparison.reference.id}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 px-3 py-2"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 px-3 py-2"
                           >
-                            <span className="min-w-0 truncate text-sm text-white">
+                            <span className="min-w-0 truncate text-sm text-[#F8F2E9]">
                               {comparison.reference.title}
                             </span>
-                            <span className="flex items-center gap-2 font-mono text-xs text-[#DDD6FE]">
+                            <span className="flex items-center gap-2 font-mono text-xs text-[#B3B6BA]">
                               {coverage
                                 ? formatCoveragePercentage(coverage.percentage)
                                 : 'No percentage'}
@@ -274,14 +277,14 @@ export function WorkspacePage() {
                     </ul>
                   )}
                   {currentGroups.length > 0 && (
-                    <p className="text-xs leading-relaxed text-[#DDD6FE]/75">
+                    <p className="text-xs leading-relaxed text-[#B3B6BA]">
                       {COMPARISON_DISCLAIMER}
                     </p>
                   )}
                 </div>
               )}
               {currentComparison?.status === 'cancelled' && (
-                <p className="mt-4 text-xs text-amber-100" role="status">
+                <p className="mt-4 text-xs text-[#EBC6A5]" role="status">
                   Comparison cancelled after checking {currentComparison.checkedReferenceCount}{' '}
                   references. Partial results are available.
                 </p>
@@ -293,7 +296,7 @@ export function WorkspacePage() {
                 </p>
               )}
               {currentComparison?.skippedReferenceCount ? (
-                <p className="mt-2 text-xs text-[#DDD6FE]/75">
+                <p className="mt-2 text-xs text-[#B3B6BA]">
                   {currentComparison.skippedReferenceCount} library track(s) were not eligible
                   because processing is incomplete or failed.
                 </p>

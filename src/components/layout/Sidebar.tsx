@@ -43,14 +43,14 @@ export function Sidebar({
         <div
           aria-hidden="true"
           onClick={onCloseMobile}
-          className="fixed inset-0 z-40 bg-[#0B0615]/75 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-[#1F2123]/75 backdrop-blur-sm md:hidden"
         />
       )}
 
       {/* Mobile Drawer */}
       <aside
         aria-label="Mobile Navigation"
-        className={`fixed inset-y-0 left-0 z-50 flex w-68 flex-col border-r border-[#DDD6FE]/14 bg-[#0B0615]/96 px-3 py-4 backdrop-blur-xl transition-transform duration-200 md:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-68 flex-col border-r border-[#4B4F55] bg-[#1F2123]/96 px-3 py-4 backdrop-blur-xl transition-transform duration-200 md:hidden ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -60,7 +60,7 @@ export function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close sidebar menu"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDD6FE]/20 bg-[#1A1030]/80 text-[#DDD6FE] hover:text-white cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#4B4F55] bg-[#34373B]/80 text-[#B3B6BA] hover:text-[#F8F2E9] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -77,8 +77,8 @@ export function Sidebar({
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'border border-[#DDD6FE]/25 bg-gradient-to-r from-[#8B5CF6]/25 to-[#6D28D9]/15 text-white shadow-[0_0_20px_-8px_rgba(139,92,246,0.65)]'
-                      : 'text-[#DDD6FE]/80 hover:bg-[#8B5CF6]/12 hover:text-white'
+                      ? 'border border-[#C98552]/50 bg-[#C98552]/15 text-[#EBC6A5]'
+                      : 'text-[#B3B6BA] hover:bg-[#C98552]/12 hover:text-[#F8F2E9]'
                   }`
                 }
               >
@@ -89,7 +89,7 @@ export function Sidebar({
           })}
         </nav>
 
-        <div className="mt-4 rounded-xl border border-[#DDD6FE]/12 bg-[#130B23]/80 p-3 font-mono text-[10px] uppercase tracking-wider text-[#A89BBF]">
+        <div className="mt-4 rounded-xl border border-[#4B4F55] bg-[#292B2E]/80 p-3 font-mono text-[10px] uppercase tracking-wider text-[#B3B6BA]">
           Zero-Upload Browser Sandbox
         </div>
       </aside>
@@ -97,7 +97,7 @@ export function Sidebar({
       {/* Tablet & Desktop Collapsible Sidebar */}
       <aside
         aria-label="Workspace Navigation"
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#DDD6FE]/14 bg-[#0B0615]/82 py-4 backdrop-blur-xl transition-[width] duration-200 md:flex ${
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#4B4F55] bg-[#1F2123]/82 py-4 backdrop-blur-xl transition-[width] duration-200 md:flex ${
           collapsed ? 'w-[74px] px-2.5' : 'w-60 px-3'
         }`}
       >
@@ -113,7 +113,7 @@ export function Sidebar({
               onClick={onToggleCollapse}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDD6FE]/18 bg-[#130B23]/80 text-[#C4B5FD] transition-colors hover:border-[#DDD6FE]/40 hover:text-white cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#4B4F55] bg-[#292B2E]/80 text-[#EBC6A5] transition-colors hover:border-[#C98552] hover:text-[#F8F2E9] cursor-pointer"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -127,7 +127,7 @@ export function Sidebar({
               onClick={onToggleCollapse}
               aria-label="Expand sidebar"
               title="Expand sidebar"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDD6FE]/18 bg-[#130B23]/80 text-[#C4B5FD] transition-colors hover:border-[#DDD6FE]/40 hover:text-white cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#4B4F55] bg-[#292B2E]/80 text-[#EBC6A5] transition-colors hover:border-[#C98552] hover:text-[#F8F2E9] cursor-pointer"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
@@ -147,8 +147,8 @@ export function Sidebar({
                     collapsed ? 'justify-center px-0' : 'gap-3 px-3'
                   } ${
                     isActive
-                      ? 'border border-[#DDD6FE]/25 bg-gradient-to-r from-[#8B5CF6]/25 to-[#6D28D9]/15 text-white shadow-[0_0_20px_-8px_rgba(139,92,246,0.65)]'
-                      : 'border border-transparent text-[#DDD6FE]/80 hover:bg-[#8B5CF6]/12 hover:text-white'
+                      ? 'border border-[#C98552]/50 bg-[#C98552]/15 text-[#EBC6A5]'
+                      : 'border border-transparent text-[#B3B6BA] hover:bg-[#C98552]/12 hover:text-[#F8F2E9]'
                   }`
                 }
               >
@@ -159,22 +159,22 @@ export function Sidebar({
           })}
         </nav>
 
-        <div className="mt-4 border-t border-[#DDD6FE]/12 pt-3">
+        <div className="mt-4 border-t border-[#4B4F55] pt-3">
           {collapsed ? (
             <div
               title="Local Browser Sandbox"
-              className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDD6FE]/15 bg-[#130B23]/75"
+              className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg border border-[#4B4F55] bg-[#292B2E]/75"
             >
-              <span className="h-2 w-2 rounded-full bg-[#67E8F9]" />
+              <span className="h-2 w-2 rounded-full bg-[#C98552]" />
             </div>
           ) : (
-            <div className="flex items-center gap-2 rounded-xl border border-[#DDD6FE]/12 bg-[#130B23]/75 px-3 py-2.5">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#67E8F9]" />
+            <div className="flex items-center gap-2 rounded-xl border border-[#4B4F55] bg-[#292B2E]/75 px-3 py-2.5">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#C98552]" />
               <div className="min-w-0">
-                <p className="truncate font-mono text-[10px] uppercase tracking-wider text-white">
+                <p className="truncate font-mono text-[10px] uppercase tracking-wider text-[#F8F2E9]">
                   Local Sandbox
                 </p>
-                <p className="truncate font-mono text-[10px] text-[#A89BBF]">
+                <p className="truncate font-mono text-[10px] text-[#B3B6BA]">
                   Audio stays on device
                 </p>
               </div>

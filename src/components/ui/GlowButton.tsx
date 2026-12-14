@@ -33,11 +33,11 @@ export type GlowButtonProps = ButtonProps | LinkProps | AnchorProps;
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#A855F7] text-white font-semibold border border-[#EDE9FE]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_32px_-8px_rgba(139,92,246,0.72)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_16px_40px_-6px_rgba(196,181,253,0.5)] hover:brightness-110 active:brightness-95',
+    'bg-[#C98552] text-[#141517] font-semibold border border-[#C98552] hover:brightness-110 active:brightness-95',
   secondary:
-    'bg-[#1A1030]/75 text-white border border-[#DDD6FE]/35 hover:border-[#FFFFFF]/55 hover:bg-[#8B5CF6]/20 hover:text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]',
+    'bg-[#34373B]/75 text-[#F8F2E9] border border-[#4B4F55] hover:border-[#C98552] hover:bg-[#C98552]/20 hover:text-[#F8F2E9] shadow-[inset_0_1px_0_rgba(248,242,233,0.1)]',
   ghost:
-    'text-[#DDD6FE] hover:text-white hover:bg-[#8B5CF6]/15',
+    'text-[#B3B6BA] hover:text-[#F8F2E9] hover:bg-[#C98552]/15',
 };
 
 const sizeStyles: Record<Size, string> = {
@@ -54,7 +54,7 @@ export function GlowButton(props: GlowButtonProps) {
     className = '',
   } = props;
 
-  const classes = `inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDD6FE]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0615] cursor-pointer whitespace-nowrap ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98552]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F2123] cursor-pointer whitespace-nowrap ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
   if ('to' in props && props.to !== undefined) {
     return (

@@ -15,7 +15,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#DDD6FE]/14 bg-[#0B0615]/82 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#4B4F55] bg-[#1F2123]/82 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
@@ -29,8 +29,8 @@ export function Navbar() {
               className={({ isActive }) =>
                 `relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'bg-[#8B5CF6]/20 text-white'
-                    : 'text-[#DDD6FE]/85 hover:bg-[#8B5CF6]/12 hover:text-white'
+                    ? 'bg-[#C98552]/20 text-[#F8F2E9]'
+                    : 'text-[#B3B6BA] hover:bg-[#C98552]/12 hover:text-[#F8F2E9]'
                 }`
               }
             >
@@ -40,7 +40,7 @@ export function Navbar() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-gradient-to-r from-[#A855F7] via-white to-[#C4B5FD]"
+                      className="absolute inset-x-3 -bottom-[1px] h-[2px] bg-[#C98552]"
                     />
                   )}
                 </>
@@ -61,7 +61,7 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDD6FE]/25 bg-[#1A1030]/85 text-white transition-colors hover:border-[#FFFFFF]/45 md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#4B4F55] bg-[#34373B]/85 text-[#F8F2E9] transition-colors hover:border-[#C98552] md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -70,7 +70,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#DDD6FE]/14 bg-[#0B0615]/96 px-4 pb-5 pt-3 backdrop-blur-xl md:hidden">
+        <div className="border-t border-[#4B4F55] bg-[#1F2123]/96 px-4 pb-5 pt-3 backdrop-blur-xl md:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {navItems.map((item) => (
               <NavLink
@@ -81,8 +81,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'border border-[#DDD6FE]/30 bg-[#8B5CF6]/20 text-white'
-                      : 'text-[#DDD6FE]/85 hover:bg-[#8B5CF6]/12 hover:text-white'
+                      ? 'border border-[#4B4F55] bg-[#C98552]/20 text-[#F8F2E9]'
+                      : 'text-[#B3B6BA] hover:bg-[#C98552]/12 hover:text-[#F8F2E9]'
                   }`
                 }
               >
@@ -91,7 +91,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="mt-4 border-t border-[#DDD6FE]/14 pt-4">
+          <div className="mt-4 border-t border-[#4B4F55] pt-4">
             <GlowButton
               to="/check"
               size="md"

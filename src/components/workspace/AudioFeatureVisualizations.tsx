@@ -53,7 +53,7 @@ function drawSpectrogram(
   for (const magnitude of spectrogram) maximum = Math.max(maximum, magnitude);
 
   context.clearRect(0, 0, width, height);
-  context.fillStyle = '#0B0615';
+  context.fillStyle = '#141517';
   context.fillRect(0, 0, width, height);
   if (maximum <= 0 || frameCount === 0) return;
 
@@ -67,15 +67,15 @@ function drawSpectrogram(
       const decibels = magnitude > 0 ? 20 * Math.log10(magnitude) : -120;
       const intensity = Math.max(0, Math.min(1, (decibels - (maximumDb - 72)) / 72));
       const offset = (y * width + x) * 4;
-      image.data[offset] = Math.round(25 + intensity * 112);
-      image.data[offset + 1] = Math.round(11 + intensity * 198);
-      image.data[offset + 2] = Math.round(45 + intensity * 210);
+      image.data[offset] = Math.round(20 + intensity * 181);
+      image.data[offset + 1] = Math.round(21 + intensity * 112);
+      image.data[offset + 2] = Math.round(23 + intensity * 59);
       image.data[offset + 3] = 255;
     }
   }
   context.putImageData(image, 0, 0);
 
-  context.strokeStyle = 'rgba(221, 214, 254, 0.18)';
+  context.strokeStyle = 'rgba(235, 198, 165, 0.18)';
   context.lineWidth = 1;
   for (let index = 1; index < 4; index += 1) {
     const y = (height * index) / 4;
@@ -84,7 +84,7 @@ function drawSpectrogram(
     context.lineTo(width, y);
     context.stroke();
   }
-  context.fillStyle = 'rgba(255,255,255,0.75)';
+  context.fillStyle = 'rgba(248,242,233,0.75)';
   context.font = '10px monospace';
   context.fillText(`${Math.round(frequencyBins[binCount - 1]!)} Hz`, 8, 14);
   context.fillText('0 Hz', 8, height - 6);
@@ -108,15 +108,15 @@ function drawChroma(
       const energy = features.chroma[frame * pitchCount + pitchClass] ?? 0;
       const intensity = Math.max(0, Math.min(1, Math.sqrt(energy * pitchCount)));
       const offset = (y * width + x) * 4;
-      image.data[offset] = Math.round(25 + intensity * 150);
-      image.data[offset + 1] = Math.round(11 + intensity * 220);
-      image.data[offset + 2] = Math.round(45 + intensity * 210);
+      image.data[offset] = Math.round(20 + intensity * 181);
+      image.data[offset + 1] = Math.round(21 + intensity * 112);
+      image.data[offset + 2] = Math.round(23 + intensity * 59);
       image.data[offset + 3] = 255;
     }
   }
 
   context.putImageData(image, 0, 0);
-  context.strokeStyle = 'rgba(221, 214, 254, 0.24)';
+  context.strokeStyle = 'rgba(235, 198, 165, 0.24)';
   context.lineWidth = 1;
   for (let pitchClass = 0; pitchClass <= pitchCount; pitchClass += 1) {
     const y = Math.round(pitchClass * cellHeight);
@@ -138,9 +138,9 @@ function drawOnsetStrength(
   const padding = 8;
   const plotHeight = height - padding * 2;
   context.clearRect(0, 0, width, height);
-  context.fillStyle = '#0B0615';
+  context.fillStyle = '#141517';
   context.fillRect(0, 0, width, height);
-  context.strokeStyle = 'rgba(221, 214, 254, 0.14)';
+  context.strokeStyle = 'rgba(235, 198, 165, 0.14)';
   context.lineWidth = 1;
   for (let index = 1; index < 4; index += 1) {
     const y = padding + (plotHeight * index) / 4;
@@ -152,7 +152,7 @@ function drawOnsetStrength(
 
   if (frameCount === 0) return;
   context.beginPath();
-  context.strokeStyle = '#67E8F9';
+  context.strokeStyle = '#C98552';
   context.lineWidth = 1.5;
   values.forEach((value, frame) => {
     const x = (frame / Math.max(1, frameCount - 1)) * width;
@@ -162,7 +162,7 @@ function drawOnsetStrength(
   });
   context.stroke();
 
-  context.fillStyle = '#DDD6FE';
+  context.fillStyle = '#EBC6A5';
   for (const timestamp of features.onsetTimestamps) {
     const x = (timestamp / features.metadata.durationSeconds) * width;
     context.fillRect(x - 1, padding, 2, plotHeight);
@@ -197,19 +197,19 @@ export function AudioFeatureVisualizations({ features }: AudioFeatureVisualizati
       <GlassCard accent="violet" className="p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Activity className="h-4 w-4 text-[#67E8F9]" />
+            <Activity className="h-4 w-4 text-[#C98552]" />
             <div>
-              <h2 className="font-display text-sm font-semibold text-white">STFT Spectrogram</h2>
-              <p className="text-xs text-[#DDD6FE]/75">
+              <h2 className="font-display text-sm font-semibold text-[#F8F2E9]">STFT Spectrogram</h2>
+              <p className="text-xs text-[#B3B6BA]">
                 Hann-windowed magnitude spectrum · frame × frequency bin
               </p>
             </div>
           </div>
-          <span className="font-mono text-[10px] text-[#C4B5FD]">
+          <span className="font-mono text-[10px] text-[#EBC6A5]">
             {frameCount} frames · {binCount} bins
           </span>
         </div>
-        <div className="h-52 overflow-hidden rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615] sm:h-64">
+        <div className="h-52 overflow-hidden rounded-xl border border-[#4B4F55] bg-[#181A1C] sm:h-64">
           <canvas
             ref={spectrogramRef}
             role="img"
@@ -217,7 +217,7 @@ export function AudioFeatureVisualizations({ features }: AudioFeatureVisualizati
             className="block h-full w-full"
           />
         </div>
-        <div className="mt-2 flex justify-between font-mono text-[10px] text-[#A89BBF]">
+        <div className="mt-2 flex justify-between font-mono text-[10px] text-[#B3B6BA]">
           <span>0:00</span>
           <span>{formatDuration(features.metadata.durationSeconds)}</span>
         </div>
@@ -225,21 +225,21 @@ export function AudioFeatureVisualizations({ features }: AudioFeatureVisualizati
 
       <GlassCard className="p-5 sm:p-6">
         <div className="mb-3 flex items-center gap-2">
-          <Music2 className="h-4 w-4 text-[#67E8F9]" />
+          <Music2 className="h-4 w-4 text-[#C98552]" />
           <div>
-            <h2 className="font-display text-sm font-semibold text-white">12-Class Chroma</h2>
-            <p className="text-xs text-[#DDD6FE]/75">
+            <h2 className="font-display text-sm font-semibold text-[#F8F2E9]">12-Class Chroma</h2>
+            <p className="text-xs text-[#B3B6BA]">
               Normalized pitch-class energy per frame; color intensity indicates relative energy.
             </p>
           </div>
         </div>
         <div className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
-          <div className="flex h-48 flex-col justify-between py-0.5 font-mono text-[9px] text-[#DDD6FE]/80 sm:h-56">
+          <div className="flex h-48 flex-col justify-between py-0.5 font-mono text-[9px] text-[#B3B6BA] sm:h-56">
             {PITCH_CLASS_NAMES.map((name) => (
               <span key={name}>{name}</span>
             ))}
           </div>
-          <div className="h-48 overflow-hidden rounded-lg border border-[#DDD6FE]/15 bg-[#0B0615] sm:h-56">
+          <div className="h-48 overflow-hidden rounded-lg border border-[#4B4F55] bg-[#181A1C] sm:h-56">
             <canvas
               ref={chromaRef}
               role="img"
@@ -248,7 +248,7 @@ export function AudioFeatureVisualizations({ features }: AudioFeatureVisualizati
             />
           </div>
         </div>
-        <div className="mt-2 flex justify-between font-mono text-[10px] text-[#A89BBF]">
+        <div className="mt-2 flex justify-between font-mono text-[10px] text-[#B3B6BA]">
           <span>0:00</span>
           <span>{formatDuration(features.metadata.durationSeconds)}</span>
         </div>
@@ -257,21 +257,21 @@ export function AudioFeatureVisualizations({ features }: AudioFeatureVisualizati
       <GlassCard accent="cyan" className="p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <AudioWaveform className="h-4 w-4 text-[#67E8F9]" />
+            <AudioWaveform className="h-4 w-4 text-[#C98552]" />
             <div>
-              <h2 className="font-display text-sm font-semibold text-white">
+              <h2 className="font-display text-sm font-semibold text-[#F8F2E9]">
                 Spectral Flux Onset Strength
               </h2>
-              <p className="text-xs text-[#DDD6FE]/75">
+              <p className="text-xs text-[#B3B6BA]">
                 Positive spectral change between adjacent frames; markers are detected attacks, not beats.
               </p>
             </div>
           </div>
-          <span className="font-mono text-[10px] text-[#C4B5FD]">
+          <span className="font-mono text-[10px] text-[#EBC6A5]">
             {features.onsetTimestamps.length} detected
           </span>
         </div>
-        <div className="h-36 overflow-hidden rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]">
+        <div className="h-36 overflow-hidden rounded-xl border border-[#4B4F55] bg-[#181A1C]">
           <canvas
             ref={onsetRef}
             role="img"
@@ -280,23 +280,23 @@ export function AudioFeatureVisualizations({ features }: AudioFeatureVisualizati
           />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
-          <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-            <p className="font-mono text-[10px] uppercase text-[#A89BBF]">Onset density</p>
-            <p className="mt-1 text-white">
+          <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+            <p className="font-mono text-[10px] uppercase text-[#B3B6BA]">Onset density</p>
+            <p className="mt-1 text-[#F8F2E9]">
               {features.rhythmicFeatures.onsetDensityPerMinute.toFixed(1)} / min
             </p>
           </div>
-          <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-            <p className="font-mono text-[10px] uppercase text-[#A89BBF]">Median onset interval</p>
-            <p className="mt-1 text-white">
+          <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+            <p className="font-mono text-[10px] uppercase text-[#B3B6BA]">Median onset interval</p>
+            <p className="mt-1 text-[#F8F2E9]">
               {features.rhythmicFeatures.medianInterOnsetIntervalSeconds === null
                 ? 'Not enough onsets'
                 : `${features.rhythmicFeatures.medianInterOnsetIntervalSeconds.toFixed(3)} s`}
             </p>
           </div>
-          <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-            <p className="font-mono text-[10px] uppercase text-[#A89BBF]">Interpretation</p>
-            <p className="mt-1 text-white">Spectral attacks, not beat tracking</p>
+          <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+            <p className="font-mono text-[10px] uppercase text-[#B3B6BA]">Interpretation</p>
+            <p className="mt-1 text-[#F8F2E9]">Spectral attacks, not beat tracking</p>
           </div>
         </div>
       </GlassCard>

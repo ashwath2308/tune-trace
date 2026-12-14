@@ -94,22 +94,22 @@ export function AudioUploadCard({
           onDrop={handleDrop}
           className={`flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-9 text-center transition-colors ${
             isDragging
-              ? 'border-white bg-[#8B5CF6]/20'
-              : 'border-[#DDD6FE]/30 bg-[#0B0615]/80 hover:border-[#DDD6FE]/50'
+              ? 'border-[#EBC6A5] bg-[#C98552]/20'
+              : 'border-[#4B4F55] bg-[#181A1C]/80 hover:border-[#C98552]'
           }`}
         >
-          <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-2xl border border-[#DDD6FE]/35 bg-gradient-to-br from-[#8B5CF6]/25 to-[#6D28D9]/20 text-white shadow-[0_0_24px_-6px_rgba(196,181,253,0.45)]">
+          <div className="mb-4 flex h-13 w-13 items-center justify-center rounded-2xl border border-[#4B4F55] bg-[#C98552]/15 text-[#F8F2E9]">
             <UploadCloud className="h-6 w-6" />
           </div>
 
-          <h2 className="font-display text-lg font-semibold text-white">
+          <h2 className="font-display text-lg font-semibold text-[#F8F2E9]">
             {isDecoding ? 'Decoding audio in browser...' : 'Drop your audio track here'}
           </h2>
-          <p className="mt-1.5 max-w-md text-sm text-[#DDD6FE]/85">
-            Supports <span className="font-medium text-white">MP3</span> and{' '}
-            <span className="font-medium text-white">WAV</span> files up to{' '}
-            <span className="font-medium text-white">{formatMaximumDuration()}</span> and{' '}
-            <span className="font-medium text-white">{MAX_AUDIO_FILE_SIZE_MB} MB</span> maximum.
+          <p className="mt-1.5 max-w-md text-sm text-[#B3B6BA]">
+            Supports <span className="font-medium text-[#F8F2E9]">MP3</span> and{' '}
+            <span className="font-medium text-[#F8F2E9]">WAV</span> files up to{' '}
+            <span className="font-medium text-[#F8F2E9]">{formatMaximumDuration()}</span> and{' '}
+            <span className="font-medium text-[#F8F2E9]">{MAX_AUDIO_FILE_SIZE_MB} MB</span> maximum.
             Processed locally on your device.
           </p>
 
@@ -125,16 +125,16 @@ export function AudioUploadCard({
           </div>
         </div>
       ) : (
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#DDD6FE]/25 bg-[#0B0615]/85 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#4B4F55] bg-[#181A1C]/85 p-5 sm:flex-row sm:items-center">
           <div className="flex min-w-0 items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#DDD6FE]/35 bg-[#8B5CF6]/20 text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#4B4F55] bg-[#C98552]/20 text-[#F8F2E9]">
               <FileAudio className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <p className="truncate font-display text-base font-semibold text-white">
+              <p className="truncate font-display text-base font-semibold text-[#F8F2E9]">
                 {track.metadata.fileName}
               </p>
-              <p className="mt-0.5 font-mono text-xs text-[#DDD6FE]/85">
+              <p className="mt-0.5 font-mono text-xs text-[#B3B6BA]">
                 Duration: {formatDuration(track.metadata.duration)} (max {formatMaximumDuration()}) ·{' '}
                 {formatBytes(track.metadata.fileSizeBytes)} ·{' '}
                 {(track.metadata.sampleRate / 1000).toFixed(1)} kHz ·{' '}

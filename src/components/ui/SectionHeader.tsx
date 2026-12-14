@@ -21,11 +21,11 @@ export function SectionHeader({
   return (
     <div className={`flex max-w-2xl flex-col gap-3.5 ${alignment}`}>
       <Badge tone={tone}>{eyebrow}</Badge>
-      <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+      <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F8F2E9] sm:text-3xl lg:text-4xl">
         {title}
       </h2>
       {description && (
-        <p className="text-sm leading-relaxed text-[#DDD6FE]/90 sm:text-base">
+        <p className="text-sm leading-relaxed text-[#B3B6BA] sm:text-base">
           {description}
         </p>
       )}

@@ -24,11 +24,11 @@ export function ComparisonSummaryMessage({
 
   return (
     <div
-      className="rounded-xl border border-[#DDD6FE]/20 bg-[#1A1030]/65 px-4 py-3 text-sm text-[#EDE9FE]"
+      className="rounded-xl border border-[#4B4F55] bg-[#34373B]/65 px-4 py-3 text-sm text-[#F8F2E9]"
       role="status"
     >
-      <p className="font-semibold text-white">{message}</p>
-      <p className="mt-1 text-xs leading-relaxed text-[#DDD6FE]/85">
+      <p className="font-semibold text-[#F8F2E9]">{message}</p>
+      <p className="mt-1 text-xs leading-relaxed text-[#B3B6BA]">
         This result is limited to the reference songs currently available in your library. It does
         not establish that the uploaded composition is original.
       </p>

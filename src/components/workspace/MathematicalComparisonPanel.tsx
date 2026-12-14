@@ -42,12 +42,12 @@ function ComparisonMetric({
   description: string;
 }) {
   return (
-    <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-      <p className="font-mono text-[10px] uppercase tracking-wider text-[#A89BBF]">
+    <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+      <p className="font-mono text-[10px] uppercase tracking-wider text-[#B3B6BA]">
         {label}
       </p>
-      <p className="mt-1 break-words font-display text-base font-semibold text-white">{value}</p>
-      <p className="mt-1 text-[11px] leading-relaxed text-[#DDD6FE]/70">{description}</p>
+      <p className="mt-1 break-words font-display text-base font-semibold text-[#F8F2E9]">{value}</p>
+      <p className="mt-1 text-[11px] leading-relaxed text-[#B3B6BA]">{description}</p>
     </div>
   );
 }
@@ -173,14 +173,14 @@ export function MathematicalComparisonPanel({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
           <div className="flex items-center gap-2">
-            <Sigma className="h-4 w-4 text-[#67E8F9]" />
-            <h2 className="font-display text-base font-semibold text-white">
+            <Sigma className="h-4 w-4 text-[#C98552]" />
+            <h2 className="font-display text-base font-semibold text-[#F8F2E9]">
               Pairwise Mathematical Features
             </h2>
           </div>
-          <p className="mt-2 text-sm text-[#DDD6FE]/80">
+          <p className="mt-2 text-sm text-[#B3B6BA]">
             Compare the calculated chroma and spectral-flux features for{' '}
-            <span className="font-semibold text-white">{queryFileName}</span> against each
+            <span className="font-semibold text-[#F8F2E9]">{queryFileName}</span> against each
             completed reference saved in this browser.
           </p>
         </div>
@@ -195,7 +195,7 @@ export function MathematicalComparisonPanel({
         )}
       </div>
 
-      <p className="mt-3 text-xs leading-relaxed text-[#A89BBF]">
+      <p className="mt-3 text-xs leading-relaxed text-[#B3B6BA]">
         Cosine similarity compares aggregate pitch-class distributions. DTW reports an
         uncalibrated chroma path distance. Cross-correlation reports spectral-flux correlation
         and time lag. These are mathematical feature measurements, not fingerprint-match
@@ -203,13 +203,13 @@ export function MathematicalComparisonPanel({
       </p>
 
       {status === 'running' && (
-        <p className="mt-4 flex items-center gap-2 text-sm text-[#DDD6FE]/85" role="status">
-          <LoaderCircle className="h-4 w-4 animate-spin text-[#67E8F9]" />
+        <p className="mt-4 flex items-center gap-2 text-sm text-[#B3B6BA]" role="status">
+          <LoaderCircle className="h-4 w-4 animate-spin text-[#C98552]" />
           Comparing reference {checkedCount + 1} of {eligibleCount || '…'}
         </p>
       )}
       {status === 'cancelled' && (
-        <p className="mt-4 text-sm text-amber-100" role="status">
+        <p className="mt-4 text-sm text-[#EBC6A5]" role="status">
           Comparison cancelled after {checkedCount} reference tracks.
         </p>
       )}
@@ -220,7 +220,7 @@ export function MathematicalComparisonPanel({
         </p>
       )}
       {status === 'completed' && eligibleCount === 0 && (
-        <p className="mt-4 text-sm text-[#DDD6FE]/80" role="status">
+        <p className="mt-4 text-sm text-[#B3B6BA]" role="status">
           No completed reference tracks are available in the local library.
         </p>
       )}
@@ -230,12 +230,12 @@ export function MathematicalComparisonPanel({
           {rows.map((row) => (
             <li
               key={row.reference.id}
-              className="rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/65 p-4"
+              className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/65 p-4"
             >
-              <h3 className="font-display text-sm font-semibold text-white">
+              <h3 className="font-display text-sm font-semibold text-[#F8F2E9]">
                 {row.reference.title}
               </h3>
-              <p className="mt-0.5 text-xs text-[#A89BBF]">
+              <p className="mt-0.5 text-xs text-[#B3B6BA]">
                 {row.reference.artistName || 'Artist not provided'} ·{' '}
                 {row.reference.originalFilename}
               </p>
@@ -275,7 +275,7 @@ export function MathematicalComparisonPanel({
               ) : (
                 <p
                   className={`mt-3 text-xs ${
-                    row.status === 'error' ? 'text-rose-100' : 'text-amber-100'
+                    row.status === 'error' ? 'text-rose-100' : 'text-[#EBC6A5]'
                   }`}
                   role={row.status === 'error' ? 'alert' : 'status'}
                 >

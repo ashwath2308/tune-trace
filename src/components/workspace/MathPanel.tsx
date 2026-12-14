@@ -91,14 +91,14 @@ export function MathPanel({ defaultOpenAll = false }: MathPanelProps) {
 
   return (
     <GlassCard accent="violet" className="p-5 sm:p-6">
-      <div className="mb-4 flex items-center justify-between border-b border-[#DDD6FE]/14 pb-3.5">
+      <div className="mb-4 flex items-center justify-between border-b border-[#4B4F55] pb-3.5">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#DDD6FE]/30 bg-[#8B5CF6]/20 text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#4B4F55] bg-[#C98552]/20 text-[#F8F2E9]">
             <Sigma className="h-3.5 w-3.5" />
           </span>
-          <h2 className="font-display text-base font-semibold text-white">Feature Mathematics</h2>
+          <h2 className="font-display text-base font-semibold text-[#F8F2E9]">Feature Mathematics</h2>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#C4B5FD]">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#EBC6A5]">
           6 Implemented
         </span>
       </div>
@@ -109,15 +109,15 @@ export function MathPanel({ defaultOpenAll = false }: MathPanelProps) {
           return (
             <div
               key={item.id}
-              className="rounded-xl border border-[#DDD6FE]/16 bg-[#0B0615]/80 p-3.5 transition-colors hover:border-[#DDD6FE]/30"
+              className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/80 p-3.5 transition-colors hover:border-[#B85C3E]"
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-sm font-semibold text-white">{item.title}</h3>
+                <h3 className="font-display text-sm font-semibold text-[#F8F2E9]">{item.title}</h3>
                 <span
                   className={`shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider ${
                     item.implemented
-                      ? 'border-[#67E8F9]/30 text-[#67E8F9]'
-                      : 'border-[#DDD6FE]/15 text-[#A89BBF]'
+                      ? 'border-[#B85C3E] text-[#C98552]'
+                      : 'border-[#4B4F55] text-[#B3B6BA]'
                   }`}
                 >
                   {item.implemented ? 'Implemented' : 'Planned'}
@@ -125,9 +125,9 @@ export function MathPanel({ defaultOpenAll = false }: MathPanelProps) {
               </div>
 
               {item.formula && (
-                <div className="my-2.5 rounded-lg border border-[#8B5CF6]/25 bg-[#130B23]/90 px-3 py-2.5">
+                <div className="my-2.5 rounded-lg border border-[#4B4F55] bg-[#292B2E]/90 px-3 py-2.5">
                   <div
-                    className="overflow-x-auto text-center text-sm text-white sm:text-base"
+                    className="overflow-x-auto text-center text-sm text-[#F8F2E9] sm:text-base"
                     dangerouslySetInnerHTML={{
                       __html: katex.renderToString(item.formula, {
                         throwOnError: false,
@@ -139,13 +139,13 @@ export function MathPanel({ defaultOpenAll = false }: MathPanelProps) {
                 </div>
               )}
 
-              <p className="text-xs leading-relaxed text-[#DDD6FE]/85">{item.summary}</p>
+              <p className="text-xs leading-relaxed text-[#B3B6BA]">{item.summary}</p>
 
               <button
                 type="button"
                 onClick={() => toggleItem(item.id)}
                 aria-expanded={isOpen}
-                className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[#C4B5FD] transition-colors hover:text-white cursor-pointer"
+                className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[#EBC6A5] transition-colors hover:text-[#F8F2E9] cursor-pointer"
               >
                 <span>{isOpen ? 'Hide details' : 'Expand details'}</span>
                 <ChevronDown
@@ -156,7 +156,7 @@ export function MathPanel({ defaultOpenAll = false }: MathPanelProps) {
               </button>
 
               {isOpen && (
-                <p className="mt-2 border-t border-[#DDD6FE]/10 pt-2 text-xs leading-relaxed text-[#A89BBF]">
+                <p className="mt-2 border-t border-[#4B4F55] pt-2 text-xs leading-relaxed text-[#B3B6BA]">
                   {item.details}
                 </p>
               )}

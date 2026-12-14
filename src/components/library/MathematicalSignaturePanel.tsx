@@ -105,14 +105,14 @@ function WaveformEnvelope({ peaks }: { peaks: Float32Array }) {
       viewBox="0 0 800 76"
       role="img"
       aria-label={`${peaks.length}-bucket peak-amplitude envelope calculated from decoded audio.`}
-      className="h-20 w-full rounded-lg border border-[#DDD6FE]/15 bg-[#0B0615] p-1"
+      className="h-20 w-full rounded-lg border border-[#4B4F55] bg-[#181A1C] p-1"
       preserveAspectRatio="none"
     >
-      <line x1="0" y1="66" x2="800" y2="66" stroke="rgba(221,214,254,.25)" />
+      <line x1="0" y1="66" x2="800" y2="66" stroke="rgba(235,198,165,.25)" />
       <polyline
         points={points}
         fill="none"
-        stroke="#67E8F9"
+        stroke="#C98552"
         strokeWidth="2"
         vectorEffect="non-scaling-stroke"
       />
@@ -254,7 +254,7 @@ export function MathematicalSignaturePanel({
 
   if (isLoading) {
     return (
-      <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#DDD6FE]/15 bg-[#0B0615]/70 p-4 text-sm text-[#DDD6FE]/80">
+      <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-4 text-sm text-[#B3B6BA]">
         <LoaderCircle className="h-4 w-4 animate-spin" />
         Loading stored signature data…
       </div>
@@ -270,7 +270,7 @@ export function MathematicalSignaturePanel({
   const maximumFrequency = fingerprintConfiguration?.maximumFrequencyHz ?? 5_000;
 
   return (
-    <div className="mt-4 space-y-4 border-t border-[#DDD6FE]/12 pt-4">
+    <div className="mt-4 space-y-4 border-t border-[#4B4F55] pt-4">
       {error && (
         <p role="alert" className="flex items-start gap-2 text-sm text-rose-200">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -279,11 +279,11 @@ export function MathematicalSignaturePanel({
       )}
 
       {!signature && (
-        <div className="rounded-xl border border-amber-300/25 bg-amber-400/5 p-4">
-          <h4 className="text-sm font-semibold text-amber-100">
+        <div className="rounded-xl border border-[#B85C3E] bg-[#C98552]/5 p-4">
+          <h4 className="text-sm font-semibold text-[#EBC6A5]">
             Mathematical signature not available
           </h4>
-          <p className="mt-1 text-xs leading-relaxed text-amber-100/80">
+          <p className="mt-1 text-xs leading-relaxed text-[#EBC6A5]">
             This track was saved without feature arrays. The original audio is not stored; select
             the exact source file to generate a signature locally without replacing its library
             fingerprints.
@@ -310,7 +310,7 @@ export function MathematicalSignaturePanel({
             {isBackfilling ? 'Generating signature locally' : 'Select original audio'}
           </GlowButton>
           {isBackfilling && progress && (
-            <p className="mt-2 font-mono text-[11px] text-amber-100/80">
+            <p className="mt-2 font-mono text-[11px] text-[#EBC6A5]">
               {progress.stage} · {Math.round(progress.progress)}%
             </p>
           )}
@@ -320,108 +320,108 @@ export function MathematicalSignaturePanel({
       {details && (
         <section aria-label={`Mathematical signature for ${track.title}`} className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-              <p className="font-mono text-[10px] uppercase text-[#A89BBF]">Track ID</p>
-              <p className="mt-1 break-all font-mono text-xs text-white">{track.id}</p>
+            <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+              <p className="font-mono text-[10px] uppercase text-[#B3B6BA]">Track ID</p>
+              <p className="mt-1 break-all font-mono text-xs text-[#F8F2E9]">{track.id}</p>
             </div>
-            <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-              <p className="font-mono text-[10px] uppercase text-[#A89BBF]">Analysis version</p>
-              <p className="mt-1 text-xs text-white">
+            <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+              <p className="font-mono text-[10px] uppercase text-[#B3B6BA]">Analysis version</p>
+              <p className="mt-1 text-xs text-[#F8F2E9]">
                 {signature?.analysisVersion ?? 'No signature stored'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-              <p className="font-mono text-[10px] uppercase text-[#A89BBF]">Analysis sampling rate</p>
-              <p className="mt-1 text-xs text-white">
+            <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+              <p className="font-mono text-[10px] uppercase text-[#B3B6BA]">Analysis sampling rate</p>
+              <p className="mt-1 text-xs text-[#F8F2E9]">
                 {signature ? `${signature.samplingRateHz.toLocaleString()} Hz` : 'Unavailable'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-3">
-              <p className="font-mono text-[10px] uppercase text-[#A89BBF]">Processed at</p>
-              <p className="mt-1 text-xs text-white">
+            <div className="rounded-lg border border-[#4B4F55] bg-[#181A1C]/70 p-3">
+              <p className="font-mono text-[10px] uppercase text-[#B3B6BA]">Processed at</p>
+              <p className="mt-1 text-xs text-[#F8F2E9]">
                 {signature ? new Date(signature.processedAt).toLocaleString() : 'Unavailable'}
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-4">
-            <h4 className="text-sm font-semibold text-white">Analysis parameters</h4>
+          <div className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-4">
+            <h4 className="text-sm font-semibold text-[#F8F2E9]">Analysis parameters</h4>
             <dl className="mt-3 grid gap-x-5 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-3">
               <div>
-                <dt className="text-[#A89BBF]">Original sample rate</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Original sample rate</dt>
+                <dd className="text-[#F8F2E9]">
                   {features
                     ? `${features.metadata.originalSampleRate.toLocaleString()} Hz`
                     : `${track.sampleRate.toLocaleString()} Hz`}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Decoded channels</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Decoded channels</dt>
+                <dd className="text-[#F8F2E9]">
                   {features?.metadata.channelCount.toLocaleString() ?? 'Unavailable'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Resampled sample count</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Resampled sample count</dt>
+                <dd className="text-[#F8F2E9]">
                   {features?.metadata.sampleCount.toLocaleString() ?? 'Unavailable'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">FFT size</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">FFT size</dt>
+                <dd className="text-[#F8F2E9]">
                   {signature?.fftSize.toLocaleString() ?? 'Unavailable'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Hop size</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Hop size</dt>
+                <dd className="text-[#F8F2E9]">
                   {signature?.hopSize.toLocaleString() ?? 'Unavailable'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Window</dt>
-                <dd className="text-white">{signature?.windowFunction ?? 'Unavailable'}</dd>
+                <dt className="text-[#B3B6BA]">Window</dt>
+                <dd className="text-[#F8F2E9]">{signature?.windowFunction ?? 'Unavailable'}</dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">STFT frames × bins</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">STFT frames × bins</dt>
+                <dd className="text-[#F8F2E9]">
                   {features
                     ? `${features.frameTimestamps.length.toLocaleString()} × ${features.stftConfiguration.binCount.toLocaleString()}`
                     : 'Unavailable'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Fingerprint algorithm</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Fingerprint algorithm</dt>
+                <dd className="text-[#F8F2E9]">
                   {signature?.fingerprintAlgorithmVersion ??
                     track.fingerprintAlgorithmVersion ??
                     'Unavailable'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Fingerprint hash format</dt>
-                <dd className="break-all font-mono text-white">
+                <dt className="text-[#B3B6BA]">Fingerprint hash format</dt>
+                <dd className="break-all font-mono text-[#F8F2E9]">
                   {signature?.fingerprintHashFormat ??
                     track.fingerprintHashFormat ??
                     'Unavailable'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Fingerprints</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Fingerprints</dt>
+                <dd className="text-[#F8F2E9]">
                   {(signature?.fingerprintCount ?? track.fingerprintCount).toLocaleString()}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Detected spectral peaks</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Detected spectral peaks</dt>
+                <dd className="text-[#F8F2E9]">
                   {(signature?.fingerprintPeakCount ?? details.fingerprintPeakCount).toLocaleString()}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#A89BBF]">Feature frames</dt>
-                <dd className="text-white">
+                <dt className="text-[#B3B6BA]">Feature frames</dt>
+                <dd className="text-[#F8F2E9]">
                   {features?.frameTimestamps.length.toLocaleString() ?? 'Unavailable'}
                 </dd>
               </div>
@@ -429,15 +429,15 @@ export function MathematicalSignaturePanel({
           </div>
 
           {fingerprintConfiguration && (
-            <details className="rounded-xl border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-4">
-              <summary className="cursor-pointer text-sm font-semibold text-white">
+            <details className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-4">
+              <summary className="cursor-pointer text-sm font-semibold text-[#F8F2E9]">
                 Fingerprint extraction parameters
               </summary>
               <dl className="mt-3 grid gap-x-5 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-3">
                 {Object.entries(fingerprintConfiguration).map(([name, value]) => (
                   <div key={name}>
-                    <dt className="text-[#A89BBF]">{name}</dt>
-                    <dd className="font-mono text-white">{String(value)}</dd>
+                    <dt className="text-[#B3B6BA]">{name}</dt>
+                    <dd className="font-mono text-[#F8F2E9]">{String(value)}</dd>
                   </div>
                 ))}
               </dl>
@@ -445,16 +445,16 @@ export function MathematicalSignaturePanel({
           )}
 
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-white">Equations and variable definitions</h4>
+            <h4 className="text-sm font-semibold text-[#F8F2E9]">Equations and variable definitions</h4>
             <div className="grid gap-3 lg:grid-cols-2">
               {equations.map((equation) => (
                 <article
                   key={equation.title}
-                  className="rounded-xl border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-4"
+                  className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-4"
                 >
-                  <h5 className="text-xs font-semibold text-[#DDD6FE]">{equation.title}</h5>
+                  <h5 className="text-xs font-semibold text-[#B3B6BA]">{equation.title}</h5>
                   <div
-                    className="my-3 overflow-x-auto rounded-lg border border-[#8B5CF6]/25 bg-[#130B23]/90 px-3 py-3 text-center text-sm text-white"
+                    className="my-3 overflow-x-auto rounded-lg border border-[#4B4F55] bg-[#292B2E]/90 px-3 py-3 text-center text-sm text-[#F8F2E9]"
                     dangerouslySetInnerHTML={{
                       __html: katex.renderToString(equation.formula, {
                         throwOnError: false,
@@ -463,7 +463,7 @@ export function MathematicalSignaturePanel({
                       }),
                     }}
                   />
-                  <p className="text-xs leading-relaxed text-[#A89BBF]">
+                  <p className="text-xs leading-relaxed text-[#B3B6BA]">
                     {equation.description}
                   </p>
                 </article>
@@ -473,16 +473,16 @@ export function MathematicalSignaturePanel({
 
           {signature && (
             <>
-              <div className="rounded-xl border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-4">
+              <div className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-4">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-sm font-semibold text-white">Waveform peak envelope</h4>
-                    <p className="text-xs text-[#A89BBF]">
+                    <h4 className="text-sm font-semibold text-[#F8F2E9]">Waveform peak envelope</h4>
+                    <p className="text-xs text-[#B3B6BA]">
                       Existing decoded-PCM waveform analysis ·{' '}
                       {signature.waveformPeakEnvelope.length} buckets
                     </p>
                   </div>
-                  <span className="font-mono text-[10px] text-[#C4B5FD]">
+                  <span className="font-mono text-[10px] text-[#EBC6A5]">
                     Peak amplitude {formatNumber(maximumValue(signature.waveformPeakEnvelope))}
                   </span>
                 </div>
@@ -490,16 +490,16 @@ export function MathematicalSignaturePanel({
               </div>
 
               {details.spectralPeakPreview.length > 0 && (
-                <div className="rounded-xl border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-4">
+                <div className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-4">
                   <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <h4 className="text-sm font-semibold text-white">Spectral peak map</h4>
-                      <p className="text-xs text-[#A89BBF]">
+                      <h4 className="text-sm font-semibold text-[#F8F2E9]">Spectral peak map</h4>
+                      <p className="text-xs text-[#B3B6BA]">
                         {details.spectralPeakPreview.length.toLocaleString()} sampled locations from{' '}
                         {details.fingerprintPeakCount.toLocaleString()} stored detections
                       </p>
                     </div>
-                    <span className="font-mono text-[10px] text-[#C4B5FD]">
+                    <span className="font-mono text-[10px] text-[#EBC6A5]">
                       0–{maximumFrequency.toLocaleString()} Hz · 0–{formatNumber(duration, 1)} s
                     </span>
                   </div>
@@ -507,7 +507,7 @@ export function MathematicalSignaturePanel({
                     viewBox="0 0 800 180"
                     role="img"
                     aria-label="Sampled spectral peak locations from the stored fingerprint peak data."
-                    className="h-44 w-full rounded-lg border border-[#DDD6FE]/15 bg-[#0B0615]"
+                    className="h-44 w-full rounded-lg border border-[#4B4F55] bg-[#181A1C]"
                     preserveAspectRatio="none"
                   >
                     {details.spectralPeakPreview.map((peak, index) => (
@@ -516,7 +516,7 @@ export function MathematicalSignaturePanel({
                         cx={Math.max(0, Math.min(800, (peak.timeSeconds / duration) * 800))}
                         cy={180 - Math.max(0, Math.min(1, peak.frequencyHz / maximumFrequency)) * 180}
                         r="1.8"
-                        fill="#67E8F9"
+                        fill="#C98552"
                         opacity={Math.max(0.35, Math.min(1, peak.normalizedStrength))}
                       />
                     ))}
@@ -525,9 +525,9 @@ export function MathematicalSignaturePanel({
               )}
 
               {hashSamples.length > 0 && (
-                <div className="rounded-xl border border-[#DDD6FE]/12 bg-[#0B0615]/70 p-4">
-                  <h4 className="text-sm font-semibold text-white">Stored fingerprint hash sample</h4>
-                  <p className="mt-1 text-xs text-[#A89BBF]">
+                <div className="rounded-xl border border-[#4B4F55] bg-[#181A1C]/70 p-4">
+                  <h4 className="text-sm font-semibold text-[#F8F2E9]">Stored fingerprint hash sample</h4>
+                  <p className="mt-1 text-xs text-[#B3B6BA]">
                     First {hashSamples.length} unsigned 32-bit hashes; shown in hexadecimal from
                     the existing library data.
                   </p>
@@ -535,7 +535,7 @@ export function MathematicalSignaturePanel({
                     {hashSamples.map((hash, index) => (
                       <code
                         key={`${index}-${hash}`}
-                        className="rounded-md border border-[#DDD6FE]/15 bg-[#130B23] px-2 py-1 font-mono text-[11px] text-[#67E8F9]"
+                        className="rounded-md border border-[#4B4F55] bg-[#292B2E] px-2 py-1 font-mono text-[11px] text-[#C98552]"
                       >
                         {hash.toString(16).padStart(8, '0')}
                       </code>
@@ -545,7 +545,7 @@ export function MathematicalSignaturePanel({
               )}
 
               {features && <AudioFeatureVisualizations features={features} />}
-              <p className="text-xs leading-relaxed text-[#A89BBF]">
+              <p className="text-xs leading-relaxed text-[#B3B6BA]">
                 These are calculated signal descriptors for this stored recording. They are not
                 calibrated similarity scores and do not establish originality or infringement.
               </p>

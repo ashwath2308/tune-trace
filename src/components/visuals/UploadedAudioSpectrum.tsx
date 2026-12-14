@@ -57,7 +57,7 @@ export function UploadedAudioSpectrum({
       const progressRatio = duration > 0 ? Math.min(1, currentTime / duration) : 0;
 
       ctx.beginPath();
-      ctx.strokeStyle = 'rgba(221, 214, 254, 0.14)';
+      ctx.strokeStyle = 'rgba(235, 198, 165, 0.14)';
       ctx.moveTo(0, midY);
       ctx.lineTo(width, midY);
       ctx.stroke();
@@ -69,16 +69,16 @@ export function UploadedAudioSpectrum({
         const y = midY - barH / 2;
         const isPlayed = i / count <= progressRatio;
 
-        ctx.fillStyle = isPlayed ? '#DDD6FE' : 'rgba(139, 92, 246, 0.45)';
+        ctx.fillStyle = isPlayed ? '#EBC6A5' : 'rgba(184, 92, 62, 0.45)';
         ctx.beginPath();
-        ctx.roundRect(x, y, barW, barH, 1.5);
+        ctx.roundRect(x, y, barW, barH, 0);
         ctx.fill();
       }
 
       if (progressRatio > 0) {
         const px = progressRatio * width;
         ctx.beginPath();
-        ctx.strokeStyle = '#67E8F9';
+        ctx.strokeStyle = '#C98552';
         ctx.lineWidth = 1.5;
         ctx.moveTo(px, 4);
         ctx.lineTo(px, height - 4);
@@ -130,14 +130,10 @@ export function UploadedAudioSpectrum({
           const x = i * step + (step - barW) / 2;
           const y = height - barH;
 
-          const grad = ctx.createLinearGradient(0, y, 0, height);
-          grad.addColorStop(0, '#FFFFFF');
-          grad.addColorStop(0.45, '#C4B5FD');
-          grad.addColorStop(1, '#6D28D9');
-          ctx.fillStyle = grad;
+          ctx.fillStyle = '#C98552';
 
           ctx.beginPath();
-          ctx.roundRect(x, y, barW, barH, 2);
+          ctx.roundRect(x, y, barW, barH, 0);
           ctx.fill();
         }
       }
@@ -159,25 +155,25 @@ export function UploadedAudioSpectrum({
 
   return (
     <GlassCard accent="cyan" className="p-5 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD6FE]/14 pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#4B4F55] pb-3">
         <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-[#67E8F9]" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white">
+          <BarChart3 className="h-4 w-4 text-[#C98552]" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F8F2E9]">
             Uploaded Track Signal — Waveform &amp; Frequency Spectrum
           </span>
         </div>
-        <span className="font-mono text-xs text-[#DDD6FE]">
+        <span className="font-mono text-xs text-[#B3B6BA]">
           {fileName} · {formatSeconds(currentTime)} / {formatSeconds(duration)}
         </span>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#DDD6FE]/80">
+          <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#B3B6BA]">
             Actual Audio Waveform (PCM Amplitude)
           </p>
           <div
-            className="h-28 w-full cursor-crosshair overflow-hidden rounded-xl border border-[#DDD6FE]/16 bg-[#0B0615]/90 p-2"
+            className="h-28 w-full cursor-crosshair overflow-hidden rounded-xl border border-[#4B4F55] bg-[#181A1C]/90 p-2"
             onPointerDown={(event) => {
               const rect = event.currentTarget.getBoundingClientRect();
               const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
@@ -189,11 +185,11 @@ export function UploadedAudioSpectrum({
         </div>
 
         <div>
-          <p className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#DDD6FE]/80">
+          <p className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#B3B6BA]">
             <span>Frequency Spectrum (FFT)</span>
             <span>{isPlaying ? 'Live' : 'Paused'}</span>
           </p>
-          <div className="h-28 w-full overflow-hidden rounded-xl border border-[#DDD6FE]/16 bg-[#0B0615]/90 p-2">
+          <div className="h-28 w-full overflow-hidden rounded-xl border border-[#4B4F55] bg-[#181A1C]/90 p-2">
             <canvas ref={specCanvasRef} className="block h-full w-full" />
           </div>
         </div>

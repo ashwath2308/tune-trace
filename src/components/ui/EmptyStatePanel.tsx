@@ -20,25 +20,21 @@ export function EmptyStatePanel({
 }: EmptyStatePanelProps) {
   return (
     <GlassCard accent="violet" className="relative overflow-hidden p-8 sm:p-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-52 w-96 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#6D28D9]/30 via-[#C4B5FD]/20 to-[#6D28D9]/30 blur-3xl"
-      />
 
       <div className="relative flex flex-col items-center text-center">
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DDD6FE]/35 bg-gradient-to-br from-[#241645] to-[#130B23] text-white shadow-[0_0_28px_-8px_rgba(196,181,253,0.45)]">
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#4B4F55] bg-[#292B2E] text-[#F8F2E9]">
           {icon}
         </div>
 
-        <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#DDD6FE]">
+        <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#B3B6BA]">
           {eyebrow}
         </span>
 
-        <h2 className="font-display text-xl font-semibold text-white sm:text-2xl">
+        <h2 className="font-display text-xl font-semibold text-[#F8F2E9] sm:text-2xl">
           {title}
         </h2>
 
-        <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#DDD6FE]/85 sm:text-base">
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#B3B6BA] sm:text-base">
           {description}
         </p>
 
@@ -47,7 +43,7 @@ export function EmptyStatePanel({
         )}
 
         {secondaryNote && (
-          <p className="mt-6 rounded-xl border border-[#DDD6FE]/20 bg-[#0B0615]/80 px-4 py-2 font-mono text-xs text-[#DDD6FE]">
+          <p className="mt-6 rounded-xl border border-[#4B4F55] bg-[#181A1C]/80 px-4 py-2 font-mono text-xs text-[#B3B6BA]">
             {secondaryNote}
           </p>
         )}

@@ -1,13 +1,18 @@
 import { useEffect, useRef } from 'react';
 
+// U+FE0E asks for the plain text glyph, so symbols take the canvas fill colour instead of emoji art.
+const SYMBOLS = ['♪', '♫', '♩', '♬', '♭', '♯'].map((symbol) => `${symbol}\uFE0E`);
+
 interface Particle {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  radius: number;
+  size: number;
   alpha: number;
-  isCyan: boolean;
+  symbol: string;
+  tilt: number;
+  swayPhase: number;
 }
 
 export function AmbientParticles() {
@@ -42,31 +47,37 @@ export function AmbientParticles() {
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.16,
       vy: -0.08 - Math.random() * 0.14,
-      radius: 0.9 + Math.random() * 1.4,
-      alpha: 0.14 + Math.random() * 0.24,
-      isCyan: idx % 7 === 0, // ~14% subtle secondary cyan sparks; ~86% violet/lavender
+      size: 24 + Math.random() * 18,
+      alpha: 0.35 + Math.random() * 0.25,
+      symbol: SYMBOLS[idx % SYMBOLS.length],
+      tilt: (Math.random() - 0.5) * 0.4,
+      swayPhase: Math.random() * Math.PI * 2,
     }));
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       for (const p of particles) {
         if (!reducedMotion) {
           p.x += p.vx;
           p.y += p.vy;
-          if (p.y < -10) {
-            p.y = height + 10;
+          p.swayPhase += 0.008;
+          if (p.y < -50) {
+            p.y = height + 50;
             p.x = Math.random() * width;
           }
-          if (p.x < -10) p.x = width + 10;
-          if (p.x > width + 10) p.x = -10;
+          if (p.x < -50) p.x = width + 50;
+          if (p.x > width + 50) p.x = -50;
         }
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.isCyan
-          ? `rgba(103, 232, 249, ${p.alpha * 0.75})`
-          : `rgba(196, 181, 253, ${p.alpha})`;
-        ctx.fill();
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.tilt + Math.sin(p.swayPhase) * 0.15);
+        ctx.font = `${p.size}px "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Music", sans-serif`;
+        ctx.fillStyle = `rgba(201, 133, 82, ${p.alpha})`;
+        ctx.fillText(p.symbol, 0, 0);
+        ctx.restore();
       }
 
       if (!reducedMotion) {

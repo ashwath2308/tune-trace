@@ -15,9 +15,9 @@ export function GlassCard({
 }: GlassCardProps) {
   const accentRing =
     accent === 'violet'
-      ? 'border-[#DDD6FE]/25 shadow-[0_24px_64px_-24px_rgba(139,92,246,0.48)]'
+      ? 'border-[#4B4F55]'
       : accent === 'cyan'
-        ? 'border-[#67E8F9]/25 shadow-[0_24px_64px_-24px_rgba(139,92,246,0.42)]'
+        ? 'border-[#B85C3E]'
         : '';
 
   return (

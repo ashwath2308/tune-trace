@@ -43,13 +43,13 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Compact Workspace Top Bar */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#DDD6FE]/12 bg-[#0B0615]/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#4B4F55] bg-[#1F2123]/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDD6FE]/20 bg-[#1A1030]/80 text-white md:hidden cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#4B4F55] bg-[#34373B]/80 text-[#F8F2E9] md:hidden cursor-pointer"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -57,22 +57,22 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               <BrandLogo compact />
             </div>
             <div className="hidden items-center gap-2 sm:flex">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C4B5FD]/80">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#EBC6A5]">
                 Workspace
               </span>
-              <span className="text-[#A89BBF]/50">/</span>
-              <span className="font-display text-sm font-medium text-white">{pageLabel}</span>
+              <span className="text-[#B3B6BA]/50">/</span>
+              <span className="font-display text-sm font-medium text-[#F8F2E9]">{pageLabel}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-1.5 rounded-full border border-[#DDD6FE]/20 bg-[#130B23]/85 px-3 py-1 font-mono text-[11px] text-[#DDD6FE] sm:inline-flex">
-              <Lock className="h-3 w-3 text-[#67E8F9]" />
+            <span className="hidden items-center gap-1.5 border border-[#4B4F55] bg-[#292B2E]/85 px-3 py-1 font-mono text-[11px] text-[#B3B6BA] sm:inline-flex">
+              <Lock className="h-3 w-3 text-[#C98552]" />
               Private Local Mode
             </span>
             <Link
               to="/"
-              className="rounded-lg border border-[#DDD6FE]/20 bg-[#130B23]/75 px-3 py-1.5 font-mono text-[11px] text-[#DDD6FE] transition-colors hover:border-[#DDD6FE]/45 hover:text-white"
+              className="rounded-lg border border-[#4B4F55] bg-[#292B2E]/75 px-3 py-1.5 font-mono text-[11px] text-[#B3B6BA] transition-colors hover:border-[#C98552] hover:text-[#F8F2E9]"
             >
               Welcome
             </Link>
